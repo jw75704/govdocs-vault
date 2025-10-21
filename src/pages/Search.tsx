@@ -4,15 +4,27 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Search as SearchIcon, FileText, Calendar } from "lucide-react";
+import { Search as SearchIcon, FileText, Calendar, Upload } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/hooks/use-toast";
 
 const Search = () => {
+  const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedYears, setSelectedYears] = useState<string[]>([]);
+  const [uploadDialogOpen, setUploadDialogOpen] = useState(false);
+  const [uploadForm, setUploadForm] = useState({
+    title: "",
+    category: "",
+    description: "",
+    file: null as File | null
+  });
 
   const categories = ["Regulations", "Security", "Finance", "Human Resources", "Operations", "Compliance"];
   const years = ["2025", "2024", "2023", "2022"];
@@ -27,6 +39,32 @@ const Search = () => {
     setSelectedYears(prev =>
       prev.includes(year) ? prev.filter(y => y !== year) : [...prev, year]
     );
+  };
+
+  const handleFileUpload = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!uploadForm.title || !uploadForm.category || !uploadForm.file) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all required fields and select a file.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    toast({
+      title: "Document Uploaded",
+      description: "Your document has been successfully added to the catalog.",
+    });
+
+    setUploadForm({
+      title: "",
+      category: "",
+      description: "",
+      file: null
+    });
+    setUploadDialogOpen(false);
   };
 
   // Mock search results
@@ -210,6 +248,103 @@ const Search = () => {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Upload Document Button at Bottom */}
+        <div className="mt-12 flex justify-center pb-8">
+          <Dialog open={uploadDialogOpen} onOpenChange={setUploadDialogOpen}>
+            <DialogTrigger asChild>
+              <Button size="lg" className="px-8">
+                <Upload className="mr-2 h-5 w-5" />
+                Upload Document to Catalog
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-2xl">
+              <DialogHeader>
+                <DialogTitle>Upload Document</DialogTitle>
+                <DialogDescription>
+                  Add a new document to the catalog. All fields marked with * are required.
+                </DialogDescription>
+              </DialogHeader>
+              
+              <form onSubmit={handleFileUpload} className="space-y-4 mt-4">
+                <div className="space-y-2">
+                  <Label htmlFor="doc-title">
+                    Document Title <span className="text-accent">*</span>
+                  </Label>
+                  <Input
+                    id="doc-title"
+                    placeholder="e.g., Federal Acquisition Regulation Update"
+                    value={uploadForm.title}
+                    onChange={(e) => setUploadForm({ ...uploadForm, title: e.target.value })}
+                    required
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="doc-category">
+                    Category <span className="text-accent">*</span>
+                  </Label>
+                  <Select
+                    value={uploadForm.category}
+                    onValueChange={(value) => setUploadForm({ ...uploadForm, category: value })}
+                    required
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {categories.map((cat) => (
+                        <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="doc-description">
+                    Description
+                  </Label>
+                  <Textarea
+                    id="doc-description"
+                    placeholder="Provide a brief description of the document..."
+                    value={uploadForm.description}
+                    onChange={(e) => setUploadForm({ ...uploadForm, description: e.target.value })}
+                    rows={4}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="doc-file">
+                    File <span className="text-accent">*</span>
+                  </Label>
+                  <Input
+                    id="doc-file"
+                    type="file"
+                    accept=".pdf,.doc,.docx,.txt"
+                    onChange={(e) => setUploadForm({ ...uploadForm, file: e.target.files?.[0] || null })}
+                    required
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    Supported formats: PDF, DOC, DOCX, TXT (Max 20MB)
+                  </p>
+                </div>
+
+                <div className="flex gap-3 pt-4">
+                  <Button type="submit" className="flex-1">
+                    Upload Document
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setUploadDialogOpen(false)}
+                  >
+                    Cancel
+                  </Button>
+                </div>
+              </form>
+            </DialogContent>
+          </Dialog>
         </div>
       </main>
     </div>
