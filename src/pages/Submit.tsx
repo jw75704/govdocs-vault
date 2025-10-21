@@ -1,0 +1,177 @@
+import { useState } from "react";
+import Header from "@/components/Header";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
+import { FileUp, CheckCircle2 } from "lucide-react";
+
+const Submit = () => {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({
+    title: "",
+    category: "",
+    description: "",
+    organization: "",
+    contact: ""
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Basic validation
+    if (!formData.title || !formData.category || !formData.description) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all required fields.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    toast({
+      title: "Example Submitted",
+      description: "Your example has been submitted successfully for review.",
+    });
+
+    // Reset form
+    setFormData({
+      title: "",
+      category: "",
+      description: "",
+      organization: "",
+      contact: ""
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
+      <Header />
+      
+      <main className="container mx-auto px-4 py-12">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+              <FileUp className="h-8 w-8 text-primary" />
+            </div>
+            <h1 className="text-4xl font-bold text-foreground mb-3">
+              Submit an Example
+            </h1>
+            <p className="text-muted-foreground text-lg">
+              Share best practices and case studies with the federal community
+            </p>
+          </div>
+
+          <Card className="shadow-lg">
+            <CardHeader>
+              <CardTitle>Example Information</CardTitle>
+              <CardDescription>
+                All fields marked with * are required
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="space-y-2">
+                  <Label htmlFor="title">
+                    Example Title <span className="text-accent">*</span>
+                  </Label>
+                  <Input
+                    id="title"
+                    placeholder="e.g., Successful Digital Transformation Initiative"
+                    value={formData.title}
+                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                    required
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="category">
+                    Category <span className="text-accent">*</span>
+                  </Label>
+                  <Select
+                    value={formData.category}
+                    onValueChange={(value) => setFormData({ ...formData, category: value })}
+                    required
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="technology">Technology & IT</SelectItem>
+                      <SelectItem value="operations">Operations</SelectItem>
+                      <SelectItem value="security">Security</SelectItem>
+                      <SelectItem value="finance">Finance</SelectItem>
+                      <SelectItem value="hr">Human Resources</SelectItem>
+                      <SelectItem value="acquisition">Acquisition</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="description">
+                    Description <span className="text-accent">*</span>
+                  </Label>
+                  <Textarea
+                    id="description"
+                    placeholder="Provide a detailed description of the example, including outcomes and lessons learned..."
+                    value={formData.description}
+                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                    rows={8}
+                    required
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="organization">Organization</Label>
+                  <Input
+                    id="organization"
+                    placeholder="Your organization or agency"
+                    value={formData.organization}
+                    onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="contact">Contact Email</Label>
+                  <Input
+                    id="contact"
+                    type="email"
+                    placeholder="your.email@agency.gov"
+                    value={formData.contact}
+                    onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
+                  />
+                </div>
+
+                <div className="flex gap-3 pt-4">
+                  <Button type="submit" size="lg" className="flex-1">
+                    <CheckCircle2 className="mr-2 h-5 w-5" />
+                    Submit Example
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="lg"
+                    onClick={() => setFormData({
+                      title: "",
+                      category: "",
+                      description: "",
+                      organization: "",
+                      contact: ""
+                    })}
+                  >
+                    Clear Form
+                  </Button>
+                </div>
+              </form>
+            </CardContent>
+          </Card>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default Submit;

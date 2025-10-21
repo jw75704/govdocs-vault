@@ -1,0 +1,45 @@
+import { Link, useLocation } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { FileSearch, FileUp } from "lucide-react";
+
+const Header = () => {
+  const location = useLocation();
+
+  return (
+    <header className="border-b bg-card shadow-sm sticky top-0 z-50">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-16">
+          <Link to="/" className="flex items-center space-x-2">
+            <div className="w-8 h-8 bg-primary rounded flex items-center justify-center">
+              <span className="text-primary-foreground font-bold text-sm">FP</span>
+            </div>
+            <span className="text-xl font-semibold text-foreground">Federal Portal</span>
+          </Link>
+
+          <nav className="flex items-center space-x-1">
+            <Button
+              variant={location.pathname === "/search" ? "default" : "ghost"}
+              asChild
+            >
+              <Link to="/search" className="flex items-center gap-2">
+                <FileSearch className="h-4 w-4" />
+                <span>Search Docs</span>
+              </Link>
+            </Button>
+            <Button
+              variant={location.pathname === "/submit" ? "default" : "ghost"}
+              asChild
+            >
+              <Link to="/submit" className="flex items-center gap-2">
+                <FileUp className="h-4 w-4" />
+                <span>Submit Example</span>
+              </Link>
+            </Button>
+          </nav>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default Header;
