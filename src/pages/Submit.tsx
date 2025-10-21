@@ -16,7 +16,11 @@ const Submit = () => {
     category: "",
     description: "",
     organization: "",
-    contact: ""
+    contact: "",
+    investmentAmount: "",
+    roi: "",
+    timeline: "",
+    dataTypes: ""
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -43,7 +47,11 @@ const Submit = () => {
       category: "",
       description: "",
       organization: "",
-      contact: ""
+      contact: "",
+      investmentAmount: "",
+      roi: "",
+      timeline: "",
+      dataTypes: ""
     });
   };
 
@@ -145,6 +153,56 @@ const Submit = () => {
                   />
                 </div>
 
+                <div className="border-t pt-6 mt-6">
+                  <h3 className="text-lg font-semibold mb-4">Investment Information</h3>
+                  
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="investmentAmount">Investment Amount</Label>
+                      <Input
+                        id="investmentAmount"
+                        type="text"
+                        placeholder="e.g., $500,000"
+                        value={formData.investmentAmount}
+                        onChange={(e) => setFormData({ ...formData, investmentAmount: e.target.value })}
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="roi">Expected/Actual ROI</Label>
+                      <Input
+                        id="roi"
+                        type="text"
+                        placeholder="e.g., 25% cost reduction"
+                        value={formData.roi}
+                        onChange={(e) => setFormData({ ...formData, roi: e.target.value })}
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="timeline">Project Timeline</Label>
+                      <Input
+                        id="timeline"
+                        type="text"
+                        placeholder="e.g., 18 months"
+                        value={formData.timeline}
+                        onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="dataTypes">Data Types Used</Label>
+                      <Textarea
+                        id="dataTypes"
+                        placeholder="Describe the types of data used in this example (e.g., citizen data, financial records, operational metrics)"
+                        value={formData.dataTypes}
+                        onChange={(e) => setFormData({ ...formData, dataTypes: e.target.value })}
+                        rows={4}
+                      />
+                    </div>
+                  </div>
+                </div>
+
                 <div className="flex gap-3 pt-4">
                   <Button type="submit" size="lg" className="flex-1">
                     <CheckCircle2 className="mr-2 h-5 w-5" />
@@ -159,7 +217,11 @@ const Submit = () => {
                       category: "",
                       description: "",
                       organization: "",
-                      contact: ""
+                      contact: "",
+                      investmentAmount: "",
+                      roi: "",
+                      timeline: "",
+                      dataTypes: ""
                     })}
                   >
                     Clear Form
