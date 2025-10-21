@@ -70,7 +70,7 @@ const Index = () => {
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                   <FileUp className="h-6 w-6 text-primary" />
                 </div>
-                <CardTitle>Submit Examples</CardTitle>
+                <CardTitle>Best Practices</CardTitle>
                 <CardDescription>
                   Share successful initiatives and best practices with the federal community
                 </CardDescription>
