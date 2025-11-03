@@ -18,7 +18,7 @@ const Index = () => {
         
         <div className="relative z-10 container mx-auto px-4 text-center">
           <h1 className="text-5xl md:text-6xl font-bold text-primary-foreground mb-6 tracking-tight">
-            Federal Knowledge Portal
+            Federal Data Policy Portal
           </h1>
           <p className="text-xl md:text-2xl text-primary-foreground/90 mb-8 max-w-3xl mx-auto">
             Streamline documentation access and knowledge sharing across federal organizations

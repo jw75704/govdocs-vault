@@ -13,7 +13,7 @@ const Header = () => {
             <div className="w-8 h-8 bg-primary rounded flex items-center justify-center">
               <span className="text-primary-foreground font-bold text-sm">FP</span>
             </div>
-            <span className="text-xl font-semibold text-foreground">Federal Portal</span>
+            <span className="text-xl font-semibold text-foreground">Federal Data Policy Portal</span>
           </Link>
 
           <nav className="flex items-center space-x-1">
