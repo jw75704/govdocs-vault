@@ -6,8 +6,19 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Calendar, Building2, Mail, DollarSign, TrendingUp, Clock, Shield } from "lucide-react";
+import { ArrowLeft, Calendar, Building2, Mail, DollarSign, TrendingUp, Clock, Shield, Trash2 } from "lucide-react";
 import { format } from "date-fns";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 interface Assessment {
   id: string;
@@ -22,6 +33,7 @@ interface Assessment {
   data_types: string;
   analysis_result: string;
   created_at: string;
+  user_id: string | null;
 }
 
 const AssessmentDetail = () => {
@@ -30,8 +42,17 @@ const AssessmentDetail = () => {
   const { toast } = useToast();
   const [assessment, setAssessment] = useState<Assessment | null>(null);
   const [loading, setLoading] = useState(true);
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
+    const fetchUser = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      setCurrentUserId(user?.id || null);
+    };
+    
+    fetchUser();
+    
     if (id) {
       fetchAssessment(id);
     }
@@ -57,6 +78,35 @@ const AssessmentDetail = () => {
       navigate("/inventory");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!id) return;
+    
+    setDeleting(true);
+    try {
+      const { error } = await supabase
+        .from("assessments")
+        .delete()
+        .eq("id", id);
+
+      if (error) throw error;
+
+      toast({
+        title: "Success",
+        description: "Assessment deleted successfully",
+      });
+      navigate("/inventory");
+    } catch (error) {
+      console.error("Error deleting assessment:", error);
+      toast({
+        title: "Error",
+        description: "Failed to delete assessment",
+        variant: "destructive",
+      });
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -113,10 +163,37 @@ const AssessmentDetail = () => {
       <Header />
       <main className="container mx-auto px-4 py-8">
         <div className="max-w-5xl mx-auto">
-          <Button variant="ghost" onClick={() => navigate("/inventory")} className="mb-6">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Inventory
-          </Button>
+          <div className="flex items-center justify-between mb-6">
+            <Button variant="ghost" onClick={() => navigate("/inventory")}>
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Back to Inventory
+            </Button>
+            
+            {currentUserId && assessment.user_id === currentUserId && (
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="destructive" disabled={deleting}>
+                    <Trash2 className="mr-2 h-4 w-4" />
+                    Delete
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Delete Assessment?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      This will permanently delete this assessment and its analysis. This action cannot be undone.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                      Delete
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            )}
+          </div>
 
           <div className="mb-6">
             <div className="flex items-center gap-3 mb-2">
