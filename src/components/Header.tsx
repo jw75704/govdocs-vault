@@ -32,7 +32,7 @@ const Header = () => {
             >
               <Link to="/submit" className="flex items-center gap-2">
                 <FileUp className="h-4 w-4" />
-                <span>Submit Example</span>
+                <span>Submit Policy Assessment</span>
               </Link>
             </Button>
           </nav>
