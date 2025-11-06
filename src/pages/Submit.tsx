@@ -14,15 +14,15 @@ const Submit = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    title: "",
-    category: "",
-    description: "",
-    organization: "",
-    contact: "",
-    investmentAmount: "",
-    roi: "",
-    timeline: "",
-    dataTypes: ""
+    title: "Cloud Migration for Citizen Data Management System",
+    category: "technology",
+    description: "Our agency is planning to migrate our legacy citizen data management system to a cloud-based infrastructure. The system currently handles personally identifiable information (PII) for approximately 2 million citizens, including names, addresses, Social Security numbers, and service records. We need to ensure compliance with federal data protection requirements while modernizing our infrastructure to improve accessibility and reduce maintenance costs. The migration will involve data encryption, access controls, and ensuring continuity of service during the transition.",
+    organization: "Department of Citizen Services",
+    contact: "john.doe@dcs.gov",
+    investmentAmount: "$2,500,000",
+    roi: "30% reduction in operational costs over 3 years",
+    timeline: "18 months",
+    dataTypes: "Personally Identifiable Information (PII) including Social Security numbers, residential addresses, employment history, financial assistance records, and service utilization data. All data is classified as sensitive and requires high-level protection under federal privacy regulations."
   });
 
   const handleSubmit = (e: React.FormEvent) => {
