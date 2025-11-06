@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { FileSearch, FileUp } from "lucide-react";
+import { FileSearch, FileUp, FolderOpen } from "lucide-react";
 
 const Header = () => {
   const location = useLocation();
@@ -24,6 +24,15 @@ const Header = () => {
               <Link to="/search" className="flex items-center gap-2">
                 <FileSearch className="h-4 w-4" />
                 <span>Search Docs</span>
+              </Link>
+            </Button>
+            <Button
+              variant={location.pathname === "/inventory" ? "default" : "ghost"}
+              asChild
+            >
+              <Link to="/inventory" className="flex items-center gap-2">
+                <FolderOpen className="h-4 w-4" />
+                <span>Inventory</span>
               </Link>
             </Button>
             <Button

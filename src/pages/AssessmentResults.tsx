@@ -48,6 +48,29 @@ const AssessmentResults = () => {
         }
 
         setAnalysis(data.analysis);
+
+        // Save the assessment to the database
+        const { error: insertError } = await supabase.from("assessments").insert({
+          title: formData.title,
+          category: formData.category,
+          description: formData.description,
+          organization: formData.organization,
+          contact: formData.contact,
+          investment_amount: formData.investmentAmount,
+          roi: formData.roi,
+          timeline: formData.timeline,
+          data_types: formData.dataTypes,
+          analysis_result: data.analysis,
+        });
+
+        if (insertError) {
+          console.error("Error saving assessment:", insertError);
+          toast({
+            title: "Warning",
+            description: "Assessment analyzed but failed to save to inventory.",
+            variant: "destructive",
+          });
+        }
       } catch (error) {
         console.error('Error analyzing assessment:', error);
         toast({

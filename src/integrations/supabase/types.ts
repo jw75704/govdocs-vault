@@ -14,7 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      assessments: {
+        Row: {
+          analysis_result: string | null
+          category: string
+          contact: string | null
+          created_at: string
+          data_types: string | null
+          description: string
+          id: string
+          investment_amount: string | null
+          organization: string | null
+          roi: string | null
+          timeline: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          analysis_result?: string | null
+          category: string
+          contact?: string | null
+          created_at?: string
+          data_types?: string | null
+          description: string
+          id?: string
+          investment_amount?: string | null
+          organization?: string | null
+          roi?: string | null
+          timeline?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          analysis_result?: string | null
+          category?: string
+          contact?: string | null
+          created_at?: string
+          data_types?: string | null
+          description?: string
+          id?: string
+          investment_amount?: string | null
+          organization?: string | null
+          roi?: string | null
+          timeline?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
