@@ -206,7 +206,7 @@ const Submit = () => {
                 <div className="flex gap-3 pt-4">
                   <Button type="submit" size="lg" className="flex-1">
                     <CheckCircle2 className="mr-2 h-5 w-5" />
-                    Submit Example
+                    Submit for Assessment
                   </Button>
                   <Button
                     type="button"
