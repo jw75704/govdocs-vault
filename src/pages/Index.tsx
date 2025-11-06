@@ -33,7 +33,7 @@ const Index = () => {
             <Button size="lg" variant="outline" className="text-lg px-8 bg-white/10 hover:bg-white/20 text-white border-white/30" asChild>
               <Link to="/submit" className="flex items-center gap-2">
                 <FileUp className="h-5 w-5" />
-                Submit Example
+                Submit Policy Assessment
               </Link>
             </Button>
           </div>
