@@ -9,6 +9,7 @@ import Submit from "./pages/Submit";
 import AssessmentResults from "./pages/AssessmentResults";
 import Inventory from "./pages/Inventory";
 import AssessmentDetail from "./pages/AssessmentDetail";
+import BestPractices from "./pages/BestPractices";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "@/components/ProtectedRoute";
@@ -29,6 +30,7 @@ const App = () => (
           <Route path="/assessment-results" element={<ProtectedRoute><AssessmentResults /></ProtectedRoute>} />
           <Route path="/inventory" element={<ProtectedRoute><Inventory /></ProtectedRoute>} />
           <Route path="/assessment/:id" element={<ProtectedRoute><AssessmentDetail /></ProtectedRoute>} />
+          <Route path="/best-practices" element={<ProtectedRoute><BestPractices /></ProtectedRoute>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

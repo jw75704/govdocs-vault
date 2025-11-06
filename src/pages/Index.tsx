@@ -75,17 +75,19 @@ const Index = () => {
               </CardHeader>
             </Card>
 
-            <Card className="hover:shadow-lg transition-all duration-300">
-              <CardHeader>
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <FileUp className="h-6 w-6 text-primary" />
-                </div>
-                <CardTitle>Best Practices</CardTitle>
-                <CardDescription>
-                  Share successful initiatives and best practices with the federal community
-                </CardDescription>
-              </CardHeader>
-            </Card>
+            <Link to="/best-practices">
+              <Card className="hover:shadow-lg transition-all duration-300 cursor-pointer">
+                <CardHeader>
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                    <FileUp className="h-6 w-6 text-primary" />
+                  </div>
+                  <CardTitle>Best Practices</CardTitle>
+                  <CardDescription>
+                    Share successful initiatives and best practices with the federal community
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
 
             <Card className="hover:shadow-lg transition-all duration-300">
               <CardHeader>
