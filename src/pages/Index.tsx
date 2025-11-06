@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileSearch, FileUp, Shield, Users } from "lucide-react";
+import { FileSearch, FileUp, Shield, Users, KeyRound } from "lucide-react";
 import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-federal.jpg";
 
@@ -14,6 +14,16 @@ const Index = () => {
           style={{ backgroundImage: `url(${heroImage})` }}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-primary/95 to-primary/80" />
+        </div>
+
+        {/* Admin Sign In - Top Right */}
+        <div className="absolute top-6 right-6 z-20">
+          <Button variant="outline" size="sm" className="bg-white/10 hover:bg-white/20 text-white border-white/30" asChild>
+            <Link to="/auth" className="flex items-center gap-2">
+              <KeyRound className="h-4 w-4" />
+              Admin Sign In
+            </Link>
+          </Button>
         </div>
         
         <div className="relative z-10 container mx-auto px-4 text-center">

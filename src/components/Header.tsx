@@ -1,13 +1,16 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { FileSearch, FileUp, FolderOpen, LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { useUserRole } from "@/hooks/useUserRole";
 
 const Header = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { isAdmin } = useUserRole();
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -57,6 +60,11 @@ const Header = () => {
                 <span>Submit Policy Assessment</span>
               </Link>
             </Button>
+            {isAdmin && (
+              <Badge variant="secondary" className="ml-2">
+                Admin
+              </Badge>
+            )}
             <Button
               variant="ghost"
               onClick={handleLogout}
