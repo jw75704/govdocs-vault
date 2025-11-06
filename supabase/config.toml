@@ -1,0 +1,4 @@
+project_id = "pmzokntevbaoksdpgxpb"
+
+[functions.analyze-policy-assessment]
+verify_jwt = false

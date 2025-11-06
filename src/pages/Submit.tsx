@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,6 +12,7 @@ import { FileUp, CheckCircle2 } from "lucide-react";
 
 const Submit = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     title: "",
     category: "",
@@ -36,23 +38,8 @@ const Submit = () => {
       return;
     }
 
-    toast({
-      title: "Example Submitted",
-      description: "Your example has been submitted successfully for review.",
-    });
-
-    // Reset form
-    setFormData({
-      title: "",
-      category: "",
-      description: "",
-      organization: "",
-      contact: "",
-      investmentAmount: "",
-      roi: "",
-      timeline: "",
-      dataTypes: ""
-    });
+    // Navigate to results page with form data
+    navigate("/assessment-results", { state: formData });
   };
 
   return (
