@@ -1,9 +1,22 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { FileSearch, FileUp, FolderOpen } from "lucide-react";
+import { FileSearch, FileUp, FolderOpen, LogOut } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const Header = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    toast({
+      title: "Logged out",
+      description: "You have been successfully logged out.",
+    });
+    navigate("/auth");
+  };
 
   return (
     <header className="border-b bg-card shadow-sm sticky top-0 z-50">
@@ -43,6 +56,13 @@ const Header = () => {
                 <FileUp className="h-4 w-4" />
                 <span>Submit Policy Assessment</span>
               </Link>
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={handleLogout}
+            >
+              <LogOut className="h-4 w-4 mr-2" />
+              <span>Logout</span>
             </Button>
           </nav>
         </div>

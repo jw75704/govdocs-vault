@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { FileUp, CheckCircle2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 const Submit = () => {
   const { toast } = useToast();
@@ -25,7 +26,7 @@ const Submit = () => {
     dataTypes: "Personally Identifiable Information (PII) including Social Security numbers, residential addresses, employment history, financial assistance records, and service utilization data. All data is classified as sensitive and requires high-level protection under federal privacy regulations."
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     // Basic validation
@@ -38,8 +39,26 @@ const Submit = () => {
       return;
     }
 
-    // Navigate to results page with form data
-    navigate("/assessment-results", { state: formData });
+    // Get current user
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      toast({
+        title: "Authentication Required",
+        description: "You must be logged in to submit assessments",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Navigate to results page with form data including userId
+    navigate("/assessment-results", { 
+      state: { 
+        formData: {
+          ...formData,
+          userId: user.id
+        }
+      } 
+    });
   };
 
   return (

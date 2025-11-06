@@ -29,6 +29,7 @@ export type Database = {
           timeline: string | null
           title: string
           updated_at: string
+          user_id: string | null
         }
         Insert: {
           analysis_result?: string | null
@@ -44,6 +45,7 @@ export type Database = {
           timeline?: string | null
           title: string
           updated_at?: string
+          user_id?: string | null
         }
         Update: {
           analysis_result?: string | null
@@ -59,6 +61,7 @@ export type Database = {
           timeline?: string | null
           title?: string
           updated_at?: string
+          user_id?: string | null
         }
         Relationships: []
       }

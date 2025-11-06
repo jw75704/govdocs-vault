@@ -17,6 +17,7 @@ interface FormData {
   roi?: string;
   timeline?: string;
   dataTypes?: string;
+  userId?: string;
 }
 
 const AssessmentResults = () => {
@@ -25,7 +26,7 @@ const AssessmentResults = () => {
   const { toast } = useToast();
   const [analysis, setAnalysis] = useState<string>("");
   const [loading, setLoading] = useState(true);
-  const formData = location.state as FormData;
+  const { formData } = location.state as { formData: FormData };
 
   useEffect(() => {
     if (!formData) {
@@ -61,6 +62,7 @@ const AssessmentResults = () => {
           timeline: formData.timeline,
           data_types: formData.dataTypes,
           analysis_result: data.analysis,
+          user_id: formData.userId,
         });
 
         if (insertError) {

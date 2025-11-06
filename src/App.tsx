@@ -9,7 +9,9 @@ import Submit from "./pages/Submit";
 import AssessmentResults from "./pages/AssessmentResults";
 import Inventory from "./pages/Inventory";
 import AssessmentDetail from "./pages/AssessmentDetail";
+import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
+import ProtectedRoute from "@/components/ProtectedRoute";
 
 const queryClient = new QueryClient();
 
@@ -20,12 +22,13 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/search" element={<Search />} />
-          <Route path="/submit" element={<Submit />} />
-          <Route path="/assessment-results" element={<AssessmentResults />} />
-          <Route path="/inventory" element={<Inventory />} />
-          <Route path="/assessment/:id" element={<AssessmentDetail />} />
+          <Route path="/auth" element={<Auth />} />
+          <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
+          <Route path="/search" element={<ProtectedRoute><Search /></ProtectedRoute>} />
+          <Route path="/submit" element={<ProtectedRoute><Submit /></ProtectedRoute>} />
+          <Route path="/assessment-results" element={<ProtectedRoute><AssessmentResults /></ProtectedRoute>} />
+          <Route path="/inventory" element={<ProtectedRoute><Inventory /></ProtectedRoute>} />
+          <Route path="/assessment/:id" element={<ProtectedRoute><AssessmentDetail /></ProtectedRoute>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
