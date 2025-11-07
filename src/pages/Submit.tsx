@@ -15,15 +15,15 @@ const Submit = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    title: "Cloud Migration for Citizen Data Management System",
+    title: "Integrated Disease Surveillance and Response System",
     category: "technology",
-    description: "Our agency is planning to migrate our legacy citizen data management system to a cloud-based infrastructure. The system currently handles personally identifiable information (PII) for approximately 2 million citizens, including names, addresses, Social Security numbers, and service records. We need to ensure compliance with federal data protection requirements while modernizing our infrastructure to improve accessibility and reduce maintenance costs. The migration will involve data encryption, access controls, and ensuring continuity of service during the transition.",
-    organization: "Department of Citizen Services",
-    contact: "john.doe@dcs.gov",
-    investmentAmount: "$2,500,000",
-    roi: "30% reduction in operational costs over 3 years",
-    timeline: "18 months",
-    dataTypes: "Personally Identifiable Information (PII) including Social Security numbers, residential addresses, employment history, financial assistance records, and service utilization data. All data is classified as sensitive and requires high-level protection under federal privacy regulations."
+    description: "Our public health agency implemented a comprehensive disease surveillance system to monitor, detect, and respond to infectious disease outbreaks across federal, state, local, tribal, and territorial (SLTT) jurisdictions. The system integrates real-time disease reporting from healthcare providers, laboratories, and community health centers, enabling rapid identification of emerging health threats. The platform facilitates secure data sharing between federal agencies (CDC, HHS) and SLTT partners while maintaining strict HIPAA compliance and patient privacy protections. Key features include automated case reporting, geospatial analytics, predictive modeling for outbreak forecasting, and secure communication channels for coordinated response efforts across jurisdictional boundaries.",
+    organization: "Department of Health and Human Services - Public Health Division",
+    contact: "surveillance.admin@hhs.gov",
+    investmentAmount: "$4,200,000",
+    roi: "45% faster outbreak detection and 60% improvement in inter-jurisdictional coordination",
+    timeline: "24 months",
+    dataTypes: "Protected Health Information (PHI) including patient demographics, diagnostic test results, laboratory data, syndromic surveillance data, vaccination records, and epidemiological case reports. Data includes sensitive information subject to HIPAA Privacy Rule, state privacy laws, and tribal data sovereignty requirements. The system processes data from federal, state, local, tribal, and territorial health departments requiring multi-level data governance frameworks and access controls."
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
