@@ -10,6 +10,7 @@ import AssessmentResults from "./pages/AssessmentResults";
 import Inventory from "./pages/Inventory";
 import AssessmentDetail from "./pages/AssessmentDetail";
 import BestPractices from "./pages/BestPractices";
+import ModelContextProtocol from "./pages/ModelContextProtocol";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "@/components/ProtectedRoute";
@@ -25,6 +26,7 @@ const App = () => (
         <Routes>
           <Route path="/auth" element={<Auth />} />
           <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
+          <Route path="/mcp" element={<ProtectedRoute><ModelContextProtocol /></ProtectedRoute>} />
           <Route path="/search" element={<ProtectedRoute><Search /></ProtectedRoute>} />
           <Route path="/submit" element={<ProtectedRoute><Submit /></ProtectedRoute>} />
           <Route path="/assessment-results" element={<ProtectedRoute><AssessmentResults /></ProtectedRoute>} />
