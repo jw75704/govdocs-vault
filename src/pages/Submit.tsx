@@ -72,7 +72,7 @@ const Submit = () => {
               <FileUp className="h-8 w-8 text-primary" />
             </div>
             <h1 className="text-4xl font-bold text-foreground mb-3">
-              Submit an Example
+              Request an Assessment
             </h1>
             <p className="text-muted-foreground text-lg">
               Share best practices and case studies with the federal community
