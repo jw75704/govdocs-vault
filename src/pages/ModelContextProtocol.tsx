@@ -2,10 +2,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useToast } from "@/components/ui/use-toast";
-import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
-import { Bot, Database, ClipboardList, FlaskConical, LineChart, Search, MessageSquare, Loader2 } from "lucide-react";
+import { Bot, Database, ClipboardList, FlaskConical, LineChart, Search, MessageSquare } from "lucide-react";
 
 const aiAgents = [
   {
@@ -42,50 +40,6 @@ const aiAgents = [
 
 const ModelContextProtocol = () => {
   const [prompt, setPrompt] = useState("");
-  const [response, setResponse] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
-
-  const handleSubmit = async () => {
-    if (!prompt.trim()) {
-      toast({
-        title: "Error",
-        description: "Please enter a prompt",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    setIsLoading(true);
-    setResponse("");
-
-    try {
-      const { data, error } = await supabase.functions.invoke('process-mcp-prompt', {
-        body: { prompt }
-      });
-
-      if (error) throw error;
-
-      if (data?.error) {
-        throw new Error(data.error);
-      }
-
-      setResponse(data.response);
-      toast({
-        title: "Success",
-        description: "AI response generated",
-      });
-    } catch (error) {
-      console.error('Error processing prompt:', error);
-      toast({
-        title: "Error",
-        description: error instanceof Error ? error.message : "Failed to process prompt",
-        variant: "destructive",
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -122,37 +76,14 @@ const ModelContextProtocol = () => {
                   className="min-h-[120px] resize-none"
                 />
                 <div className="flex justify-end">
-                  <Button size="lg" onClick={handleSubmit} disabled={isLoading}>
-                    {isLoading ? (
-                      <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Processing...
-                      </>
-                    ) : (
-                      "Submit Prompt"
-                    )}
+                  <Button size="lg">
+                    Submit Prompt
                   </Button>
                 </div>
               </div>
             </CardContent>
           </Card>
         </div>
-
-        {/* AI Response Section */}
-        {response && (
-          <div className="mb-16">
-            <Card>
-              <CardHeader>
-                <CardTitle>AI Response</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="prose prose-sm max-w-none text-foreground whitespace-pre-wrap">
-                  {response}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        )}
 
         {/* AI Agents Section */}
         <div>
