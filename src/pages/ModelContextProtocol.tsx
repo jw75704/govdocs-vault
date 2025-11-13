@@ -105,10 +105,10 @@ const ModelContextProtocol = () => {
             <Bot className="h-8 w-8 text-primary" />
           </div>
           <h1 className="text-4xl font-bold text-foreground mb-4">
-            Model Context Protocol
+            EpiAI Toolkit Advisor
           </h1>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Leverage AI-powered agents to enhance your data policy and governance workflows. Enter your prompt below to get started.
+            Using Model Context Protocol, our AI helps you identify which tools in the EpiAI toolkit are best suited for your specific needs. Describe your project or challenge below to get personalized recommendations.
           </p>
         </div>
 
