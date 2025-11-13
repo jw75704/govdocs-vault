@@ -21,7 +21,7 @@ const aiAgents = [
   {
     icon: FlaskConical,
     title: "Study Design",
-    description: "Design robust research methodologies"
+    description: "Assists in formulating research questions, study designs, suggest statistical methods, & assess potential sources of bias to strengthen the foundation for valid results."
   },
   {
     icon: LineChart,
