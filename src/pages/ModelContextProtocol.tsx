@@ -36,7 +36,7 @@ const aiAgents = [
   {
     icon: MessageSquare,
     title: "Communication and Dissemination",
-    description: "Share findings with stakeholders effectively"
+    description: "Streamline writing, publishing, and communication – generating tailored outputs for journals, conferences, and policy audiences."
   }
 ];
 
