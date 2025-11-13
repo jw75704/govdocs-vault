@@ -16,7 +16,7 @@ const aiAgents = [
   {
     icon: ClipboardList,
     title: "Data Collection",
-    description: "Gather and validate data from multiple sources"
+    description: "Facilitates the capture, transcription, and integration of high-quality primary and secondary data sources."
   },
   {
     icon: FlaskConical,
