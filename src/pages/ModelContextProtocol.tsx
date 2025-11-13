@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
@@ -243,11 +244,25 @@ const ModelContextProtocol = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {aiAgents.map((agent, index) => {
               const Icon = agent.icon;
+              const isRecommended = recommendedAgents.some(
+                recAgent => recAgent.toLowerCase().includes(agent.title.toLowerCase()) || 
+                agent.title.toLowerCase().includes(recAgent.toLowerCase())
+              );
               return (
-                <Card key={index} className="hover:shadow-lg transition-shadow">
+                <Card 
+                  key={index} 
+                  className={`hover:shadow-lg transition-all ${isRecommended ? 'ring-2 ring-primary' : ''}`}
+                >
                   <CardHeader>
-                    <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
-                      <Icon className="h-6 w-6 text-primary" />
+                    <div className="flex items-start justify-between mb-3">
+                      <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <Icon className="h-6 w-6 text-primary" />
+                      </div>
+                      {isRecommended && (
+                        <Badge className="bg-primary text-primary-foreground">
+                          Recommended
+                        </Badge>
+                      )}
                     </div>
                     <CardTitle className="text-lg">{agent.title}</CardTitle>
                   </CardHeader>
