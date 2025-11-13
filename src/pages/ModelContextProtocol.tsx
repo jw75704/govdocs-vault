@@ -40,6 +40,14 @@ const aiAgents = [
   }
 ];
 
+const suggestedPrompts = [
+  "Help me design a data collection strategy for a multi-state disease surveillance program",
+  "Create a study design for evaluating the effectiveness of a new public health intervention",
+  "Analyze trends in disease outbreak data from the past 5 years",
+  "Draft a communication plan for disseminating research findings to stakeholders",
+  "Design a data management system for tracking patient outcomes"
+];
+
 const ModelContextProtocol = () => {
   const [prompt, setPrompt] = useState("");
   const [response, setResponse] = useState("");
@@ -121,6 +129,20 @@ const ModelContextProtocol = () => {
                   onChange={(e) => setPrompt(e.target.value)}
                   className="min-h-[120px] resize-none"
                 />
+                <div>
+                  <p className="text-sm text-muted-foreground mb-2">Suggested prompts:</p>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {suggestedPrompts.map((suggestedPrompt, index) => (
+                      <button
+                        key={index}
+                        onClick={() => setPrompt(suggestedPrompt)}
+                        className="px-3 py-1.5 text-xs rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors"
+                      >
+                        {suggestedPrompt}
+                      </button>
+                    ))}
+                  </div>
+                </div>
                 <div className="flex justify-end">
                   <Button size="lg" onClick={handleSubmit} disabled={isLoading}>
                     {isLoading ? (
