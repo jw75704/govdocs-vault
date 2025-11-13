@@ -193,9 +193,14 @@ const ModelContextProtocol = () => {
                 <CardTitle>AI Response</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="prose prose-sm max-w-none text-foreground whitespace-pre-wrap">
-                  {response.replace(/\*/g, '')}
-                </div>
+                <ul className="space-y-2">
+                  {response.replace(/\*/g, '').split('\n').filter(line => line.trim()).map((line, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-sm text-foreground">
+                      <Check className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                      <span>{line.trim()}</span>
+                    </li>
+                  ))}
+                </ul>
               </CardContent>
             </Card>
           </div>
