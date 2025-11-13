@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
-import { Bot, Database, ClipboardList, FlaskConical, LineChart, Search, MessageSquare, Loader2 } from "lucide-react";
+import { Bot, Database, ClipboardList, FlaskConical, LineChart, Search, MessageSquare, Loader2, Check } from "lucide-react";
 
 const aiAgents = [
   {
@@ -218,9 +218,12 @@ const ModelContextProtocol = () => {
                     <CardTitle className="text-lg">{agent.title}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                    <ul className="space-y-2">
                       {agent.bullets.map((bullet, idx) => (
-                        <li key={idx}>{bullet}</li>
+                        <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                          <Check className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                          <span>{bullet}</span>
+                        </li>
                       ))}
                     </ul>
                   </CardContent>
