@@ -26,7 +26,7 @@ const aiAgents = [
   {
     icon: LineChart,
     title: "Analysis",
-    description: "Perform statistical and data analysis"
+    description: "Accelerate code generation, supports statistical and thematic analysis, and flags potential biases to inform interpretation."
   },
   {
     icon: Search,
