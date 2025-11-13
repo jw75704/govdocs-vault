@@ -11,32 +11,53 @@ const aiAgents = [
   {
     icon: Database,
     title: "Data Management",
-    description: "Supports clean, standardized, and interoperable data across systems to enable consistent and reproducible workflows."
+    bullets: [
+      "Supports clean, standardized, and interoperable data across systems",
+      "Enables consistent and reproducible workflows"
+    ]
   },
   {
     icon: ClipboardList,
     title: "Data Collection",
-    description: "Facilitates the capture, transcription, and integration of high-quality primary and secondary data sources."
+    bullets: [
+      "Facilitates the capture and transcription of data",
+      "Integrates high-quality primary and secondary data sources"
+    ]
   },
   {
     icon: FlaskConical,
     title: "Study Design",
-    description: "Assists in formulating research questions, study designs, suggest statistical methods, & assess potential sources of bias to strengthen the foundation for valid results."
+    bullets: [
+      "Assists in formulating research questions and study designs",
+      "Suggests statistical methods",
+      "Assesses potential sources of bias to strengthen the foundation for valid results"
+    ]
   },
   {
     icon: LineChart,
     title: "Analysis",
-    description: "Accelerate code generation, supports statistical and thematic analysis, and flags potential biases to inform interpretation."
+    bullets: [
+      "Accelerates code generation",
+      "Supports statistical and thematic analysis",
+      "Flags potential biases to inform interpretation"
+    ]
   },
   {
     icon: Search,
     title: "Field Investigation and Surveillance",
-    description: "Supports outbreak investigation, real-time surveillance, and predictive modeling – integrating case detection and geospatial tools to guide timely, targeted interventions."
+    bullets: [
+      "Supports outbreak investigation and real-time surveillance",
+      "Enables predictive modeling",
+      "Integrates case detection and geospatial tools to guide timely, targeted interventions"
+    ]
   },
   {
     icon: MessageSquare,
     title: "Communication and Dissemination",
-    description: "Streamline writing, publishing, and communication – generating tailored outputs for journals, conferences, and policy audiences."
+    bullets: [
+      "Streamlines writing, publishing, and communication",
+      "Generates tailored outputs for journals, conferences, and policy audiences"
+    ]
   }
 ];
 
@@ -195,8 +216,14 @@ const ModelContextProtocol = () => {
                       <Icon className="h-6 w-6 text-primary" />
                     </div>
                     <CardTitle className="text-lg">{agent.title}</CardTitle>
-                    <CardDescription>{agent.description}</CardDescription>
                   </CardHeader>
+                  <CardContent>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      {agent.bullets.map((bullet, idx) => (
+                        <li key={idx}>{bullet}</li>
+                      ))}
+                    </ul>
+                  </CardContent>
                 </Card>
               );
             })}
