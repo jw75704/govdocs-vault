@@ -51,6 +51,7 @@ const suggestedPrompts = [
 const ModelContextProtocol = () => {
   const [prompt, setPrompt] = useState("");
   const [response, setResponse] = useState("");
+  const [recommendedAgents, setRecommendedAgents] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -66,6 +67,7 @@ const ModelContextProtocol = () => {
 
     setIsLoading(true);
     setResponse("");
+    setRecommendedAgents([]);
 
     try {
       const { data, error } = await supabase.functions.invoke('process-mcp-prompt', {
@@ -79,6 +81,7 @@ const ModelContextProtocol = () => {
       }
 
       setResponse(data.response);
+      setRecommendedAgents(data.recommendedAgents || []);
       toast({
         title: "Success",
         description: "AI response generated",
