@@ -212,7 +212,7 @@ const ModelContextProtocol = () => {
                             <ul className="ml-6 space-y-1">
                               {details.map((detail, detailIdx) => (
                                 <li key={detailIdx} className="flex items-start gap-2 text-sm text-muted-foreground">
-                                  <Check className="h-3 w-3 text-primary flex-shrink-0 mt-1" />
+                                  <div className="h-1.5 w-1.5 rounded-full bg-primary flex-shrink-0 mt-2" />
                                   <span>{detail.trim().replace(/^[-•]\s*/, '')}</span>
                                 </li>
                               ))}
