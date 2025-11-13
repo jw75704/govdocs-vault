@@ -193,14 +193,43 @@ const ModelContextProtocol = () => {
                 <CardTitle>AI Response</CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-2">
-                  {response.replace(/\*/g, '').split('\n').filter(line => line.trim()).map((line, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-sm text-foreground">
-                      <Check className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                      <span>{line.trim()}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="space-y-4">
+                  {response.replace(/\*/g, '').split('\n\n').map((section, idx) => {
+                    const lines = section.split('\n').filter(line => line.trim());
+                    
+                    // Check if this section is an agent (starts with number or contains agent keywords)
+                    const isAgentSection = lines[0]?.match(/^\d+\./) || 
+                      aiAgents.some(agent => lines[0]?.includes(agent.title));
+                    
+                    if (isAgentSection) {
+                      const title = lines[0];
+                      const details = lines.slice(1);
+                      
+                      return (
+                        <div key={idx} className="space-y-2">
+                          <h3 className="font-semibold text-foreground">{title}</h3>
+                          {details.length > 0 && (
+                            <ul className="ml-6 space-y-1">
+                              {details.map((detail, detailIdx) => (
+                                <li key={detailIdx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                  <Check className="h-3 w-3 text-primary flex-shrink-0 mt-1" />
+                                  <span>{detail.trim().replace(/^[-•]\s*/, '')}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      );
+                    }
+                    
+                    // Regular paragraph text
+                    return (
+                      <p key={idx} className="text-sm text-foreground leading-relaxed">
+                        {lines.join(' ')}
+                      </p>
+                    );
+                  })}
+                </div>
               </CardContent>
             </Card>
           </div>
