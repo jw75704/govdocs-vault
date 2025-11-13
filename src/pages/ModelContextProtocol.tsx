@@ -31,7 +31,7 @@ const aiAgents = [
   {
     icon: Search,
     title: "Field Investigation and Surveillance",
-    description: "Monitor and investigate disease patterns"
+    description: "Supports outbreak investigation, real-time surveillance, and predictive modeling – integrating case detection and geospatial tools to guide timely, targeted interventions."
   },
   {
     icon: MessageSquare,
