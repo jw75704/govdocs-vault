@@ -11,7 +11,7 @@ const aiAgents = [
   {
     icon: Database,
     title: "Data Management",
-    description: "Organize and maintain data systems efficiently"
+    description: "Supports clean, standardized, and interoperable data across systems to enable consistent and reproducible workflows."
   },
   {
     icon: ClipboardList,
