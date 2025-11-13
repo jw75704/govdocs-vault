@@ -173,7 +173,7 @@ const ModelContextProtocol = () => {
               </CardHeader>
               <CardContent>
                 <div className="prose prose-sm max-w-none text-foreground whitespace-pre-wrap">
-                  {response}
+                  {response.replace(/\*/g, '')}
                 </div>
               </CardContent>
             </Card>
