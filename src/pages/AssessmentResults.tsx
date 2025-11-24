@@ -91,6 +91,43 @@ const AssessmentResults = () => {
   const formatAnalysis = (text: string) => {
     const sections = text.split(/\n(?=\d+\.|#{1,3}\s)/);
     
+    const convertLinksToHtml = (text: string) => {
+      // Convert markdown links [text](url) to clickable links
+      const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
+      const parts: (string | JSX.Element)[] = [];
+      let lastIndex = 0;
+      let match;
+      
+      while ((match = linkRegex.exec(text)) !== null) {
+        // Add text before the link
+        if (match.index > lastIndex) {
+          parts.push(text.substring(lastIndex, match.index));
+        }
+        
+        // Add the link
+        parts.push(
+          <a
+            key={match.index}
+            href={match[2]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:underline font-medium"
+          >
+            {match[1]}
+          </a>
+        );
+        
+        lastIndex = match.index + match[0].length;
+      }
+      
+      // Add remaining text
+      if (lastIndex < text.length) {
+        parts.push(text.substring(lastIndex));
+      }
+      
+      return parts.length > 0 ? parts : text;
+    };
+    
     return sections.map((section, index) => {
       const lines = section.trim().split('\n');
       const isNumberedSection = /^\d+\./.test(lines[0]);
@@ -100,9 +137,9 @@ const AssessmentResults = () => {
         const headingText = lines[0].replace(/^#{1,3}\s/, '');
         return (
           <div key={index} className="mb-4">
-            <h3 className="text-lg font-semibold text-foreground mb-2">{headingText}</h3>
+            <h3 className="text-lg font-semibold text-foreground mb-2">{convertLinksToHtml(headingText)}</h3>
             {lines.slice(1).map((line, i) => (
-              <p key={i} className="text-muted-foreground mb-2">{line}</p>
+              <p key={i} className="text-muted-foreground mb-2">{convertLinksToHtml(line)}</p>
             ))}
           </div>
         );
@@ -111,14 +148,14 @@ const AssessmentResults = () => {
       if (isNumberedSection) {
         return (
           <div key={index} className="mb-3 pl-4">
-            <p className="text-foreground leading-relaxed">{section}</p>
+            <p className="text-foreground leading-relaxed">{convertLinksToHtml(section)}</p>
           </div>
         );
       }
       
       return (
         <p key={index} className="text-muted-foreground mb-3 leading-relaxed">
-          {section}
+          {convertLinksToHtml(section)}
         </p>
       );
     });
