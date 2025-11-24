@@ -303,7 +303,7 @@ const ModelContextProtocol = () => {
 
             <div className="flex gap-2">
               <Textarea
-                placeholder="Describe your project or challenge..."
+                placeholder={messages.length === 0 ? "Describe your project or challenge..." : ""}
                 value={input}
                 onChange={(e) => {
                   setInput(e.target.value);
