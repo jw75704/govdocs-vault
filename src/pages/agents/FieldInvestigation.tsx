@@ -77,8 +77,40 @@ const FieldInvestigation = () => {
           <CardContent className="flex-1 flex flex-col">
             <div className="flex-1 overflow-y-auto space-y-4 mb-4">
               {messages.length === 0 && (
-                <div className="text-center text-muted-foreground py-12">
-                  Ask me about outbreak investigation, surveillance systems, predictive modeling, or geospatial analysis.
+                <div className="space-y-4 py-8">
+                  <p className="text-center text-muted-foreground">
+                    Try one of these prompts to get started:
+                  </p>
+                  <div className="grid grid-cols-1 gap-2">
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("Guide me through the steps of conducting an outbreak investigation")}
+                    >
+                      Guide me through the steps of conducting an outbreak investigation
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("What surveillance system is best for tracking emerging infectious diseases?")}
+                    >
+                      What surveillance system is best for tracking emerging infectious diseases?
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("Help me build a predictive model for disease outbreak forecasting")}
+                    >
+                      Help me build a predictive model for disease outbreak forecasting
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("What geospatial tools should I use to map disease clusters?")}
+                    >
+                      What geospatial tools should I use to map disease clusters?
+                    </Button>
+                  </div>
                 </div>
               )}
               {messages.map((message, idx) => (

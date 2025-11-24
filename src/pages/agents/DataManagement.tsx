@@ -77,8 +77,40 @@ const DataManagement = () => {
           <CardContent className="flex-1 flex flex-col">
             <div className="flex-1 overflow-y-auto space-y-4 mb-4">
               {messages.length === 0 && (
-                <div className="text-center text-muted-foreground py-12">
-                  Ask me anything about data management, cleaning, standardization, or workflow optimization.
+                <div className="space-y-4 py-8">
+                  <p className="text-center text-muted-foreground">
+                    Try one of these prompts to get started:
+                  </p>
+                  <div className="grid grid-cols-1 gap-2">
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("Help me create a data cleaning workflow for messy survey responses")}
+                    >
+                      Help me create a data cleaning workflow for messy survey responses
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("What's the best way to standardize date formats across multiple datasets?")}
+                    >
+                      What's the best way to standardize date formats across multiple datasets?
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("How can I ensure data interoperability between different systems?")}
+                    >
+                      How can I ensure data interoperability between different systems?
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("Create a reproducible data processing pipeline for epidemiological data")}
+                    >
+                      Create a reproducible data processing pipeline for epidemiological data
+                    </Button>
+                  </div>
                 </div>
               )}
               {messages.map((message, idx) => (

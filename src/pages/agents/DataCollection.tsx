@@ -77,8 +77,40 @@ const DataCollection = () => {
           <CardContent className="flex-1 flex flex-col">
             <div className="flex-1 overflow-y-auto space-y-4 mb-4">
               {messages.length === 0 && (
-                <div className="text-center text-muted-foreground py-12">
-                  Ask me about data collection strategies, transcription, or data source integration.
+                <div className="space-y-4 py-8">
+                  <p className="text-center text-muted-foreground">
+                    Try one of these prompts to get started:
+                  </p>
+                  <div className="grid grid-cols-1 gap-2">
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("What's the best strategy for collecting longitudinal health data?")}
+                    >
+                      What's the best strategy for collecting longitudinal health data?
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("Help me design a survey instrument for patient interviews")}
+                    >
+                      Help me design a survey instrument for patient interviews
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("How can I integrate data from multiple electronic health record systems?")}
+                    >
+                      How can I integrate data from multiple electronic health record systems?
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("What tools can I use for audio transcription of qualitative interviews?")}
+                    >
+                      What tools can I use for audio transcription of qualitative interviews?
+                    </Button>
+                  </div>
                 </div>
               )}
               {messages.map((message, idx) => (

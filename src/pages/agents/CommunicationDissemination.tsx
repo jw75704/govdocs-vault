@@ -77,8 +77,40 @@ const CommunicationDissemination = () => {
           <CardContent className="flex-1 flex flex-col">
             <div className="flex-1 overflow-y-auto space-y-4 mb-4">
               {messages.length === 0 && (
-                <div className="text-center text-muted-foreground py-12">
-                  Ask me about writing, publishing, communication strategies, or tailoring content for specific audiences.
+                <div className="space-y-4 py-8">
+                  <p className="text-center text-muted-foreground">
+                    Try one of these prompts to get started:
+                  </p>
+                  <div className="grid grid-cols-1 gap-2">
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("Help me write an abstract for a scientific journal submission")}
+                    >
+                      Help me write an abstract for a scientific journal submission
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("Create a policy brief summarizing my research findings")}
+                    >
+                      Create a policy brief summarizing my research findings
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("Tailor my research presentation for a non-technical audience")}
+                    >
+                      Tailor my research presentation for a non-technical audience
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("What's the best strategy for publishing research findings in high-impact journals?")}
+                    >
+                      What's the best strategy for publishing research findings in high-impact journals?
+                    </Button>
+                  </div>
                 </div>
               )}
               {messages.map((message, idx) => (
