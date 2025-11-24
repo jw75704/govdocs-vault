@@ -29,6 +29,9 @@ All colors MUST be HSL.
     --accent: 355 70% 50%;
     --accent-foreground: 0 0% 98%;
 
+    --prompt-hover: 200 85% 92%;
+    --prompt-hover-foreground: 215 60% 25%;
+
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
@@ -68,6 +71,9 @@ All colors MUST be HSL.
 
     --accent: 355 70% 55%;
     --accent-foreground: 0 0% 98%;
+
+    --prompt-hover: 200 60% 25%;
+    --prompt-hover-foreground: 200 85% 92%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;

@@ -152,7 +152,7 @@ const ModelContextProtocol = () => {
                       <Button
                         key={index}
                         variant="outline"
-                        className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                        className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                         onClick={() => setInput(suggestedPrompt)}
                       >
                         {suggestedPrompt}
