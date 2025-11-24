@@ -195,8 +195,8 @@ const ModelContextProtocol = () => {
         </div>
 
         {/* Chat Interface */}
-        <Card className="h-[600px] flex flex-col">
-          <CardHeader>
+        <Card className="h-[600px] flex flex-col overflow-hidden">
+          <CardHeader className="flex-shrink-0">
             <div className="flex items-center justify-between">
               <div>
                 <CardTitle>Chat with EpiAI Advisor</CardTitle>
@@ -217,8 +217,8 @@ const ModelContextProtocol = () => {
               )}
             </div>
           </CardHeader>
-          <CardContent className="flex-1 flex flex-col">
-            <div className="flex-1 overflow-y-auto space-y-4 mb-4">
+          <CardContent className="flex-1 flex flex-col overflow-hidden">
+            <div className="flex-1 overflow-y-auto space-y-4 mb-4 px-1">
               {messages.length === 0 && (
                 <div className="space-y-4 py-8">
                   <p className="text-center text-muted-foreground">
@@ -311,7 +311,7 @@ const ModelContextProtocol = () => {
               <div ref={messagesEndRef} />
             </div>
 
-            <div className="flex gap-2">
+            <div className="flex gap-2 flex-shrink-0">
               <Textarea
                 placeholder={messages.length === 0 ? "Describe your project or challenge..." : ""}
                 value={input}
