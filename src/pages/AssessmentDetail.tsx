@@ -236,6 +236,9 @@ const AssessmentDetail = () => {
       const isNumberedList = lines[0]?.match(/^\d+\./);
       const isHeading = lines[0]?.match(/^[A-Z\s]+:$/);
       
+      // Check if this section contains policy listings (lines starting with dashes or are continuation lines)
+      const isPolicyList = lines.some(line => line.trim().startsWith('-') || line.match(/^\[(?:Regulation|Guidance|OMB Circular|Executive Order|Policy|Standard)\]/));
+      
       if (isNumberedList) {
         return (
           <ul key={index} className="space-y-2 ml-4">
@@ -252,6 +255,14 @@ const AssessmentDetail = () => {
               <p key={i} className="text-foreground/90">{convertLinksToHtml(line)}</p>
             ))}
           </div>
+        );
+      } else if (isPolicyList) {
+        return (
+          <ul key={index} className="list-disc ml-6 space-y-2">
+            {lines.filter(line => line.trim()).map((line, i) => (
+              <li key={i} className="text-foreground/90">{convertLinksToHtml(line.replace(/^-\s*/, ''))}</li>
+            ))}
+          </ul>
         );
       }
       
