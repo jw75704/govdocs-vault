@@ -3,9 +3,10 @@ import { useLocation, useNavigate, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, ArrowLeft, FileText, CheckCircle2 } from "lucide-react";
+import { Loader2, ArrowLeft, FileText, CheckCircle2, Building2, Mail, DollarSign, TrendingUp, Clock, Shield } from "lucide-react";
 
 interface FormData {
   title: string;
@@ -89,7 +90,7 @@ const AssessmentResults = () => {
   }, [formData, navigate, toast]);
 
   const formatAnalysis = (text: string) => {
-    const sections = text.split(/\n(?=\d+\.|#{1,3}\s)/);
+    if (!text) return [];
     
     const convertLinksToHtml = (text: string) => {
       // First, extract and convert policy type badges
@@ -109,11 +110,9 @@ const AssessmentResults = () => {
       };
       
       const parts: (string | JSX.Element)[] = [];
-      let lastIndex = 0;
       let keyCounter = 0;
       
       // First pass: handle policy type badges
-      let workingText = text;
       const badges: Array<{ index: number; type: string; key: number }> = [];
       let badgeMatch;
       
@@ -210,36 +209,32 @@ const AssessmentResults = () => {
       return parts.length > 0 ? parts : text;
     };
     
+    const sections = text.split('\n\n');
     return sections.map((section, index) => {
-      const lines = section.trim().split('\n');
-      const isNumberedSection = /^\d+\./.test(lines[0]);
-      const isHeading = /^#{1,3}\s/.test(lines[0]);
+      const lines = section.split('\n');
+      const isNumberedList = lines[0]?.match(/^\d+\./);
+      const isHeading = lines[0]?.match(/^[A-Z\s]+:$/);
       
-      if (isHeading) {
-        const headingText = lines[0].replace(/^#{1,3}\s/, '');
+      if (isNumberedList) {
+        return (
+          <ul key={index} className="space-y-2 ml-4">
+            {lines.map((line, i) => (
+              <li key={i} className="text-foreground/90">{convertLinksToHtml(line)}</li>
+            ))}
+          </ul>
+        );
+      } else if (isHeading) {
         return (
           <div key={index} className="mb-6 mt-6">
-            <h3 className="text-2xl font-bold text-foreground mb-3">{convertLinksToHtml(headingText)}</h3>
+            <h3 className="text-2xl font-bold text-foreground mb-3">{convertLinksToHtml(lines[0])}</h3>
             {lines.slice(1).map((line, i) => (
-              <p key={i} className="text-muted-foreground mb-2">{convertLinksToHtml(line)}</p>
+              <p key={i} className="text-foreground/90">{convertLinksToHtml(line)}</p>
             ))}
           </div>
         );
       }
       
-      if (isNumberedSection) {
-        return (
-          <div key={index} className="mb-3 pl-4">
-            <p className="text-foreground leading-relaxed">{convertLinksToHtml(section)}</p>
-          </div>
-        );
-      }
-      
-      return (
-        <p key={index} className="text-muted-foreground mb-3 leading-relaxed">
-          {convertLinksToHtml(section)}
-        </p>
-      );
+      return <p key={index} className="text-foreground/90">{convertLinksToHtml(section)}</p>;
     });
   };
 
@@ -264,47 +259,80 @@ const AssessmentResults = () => {
             </Link>
           </Button>
 
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
-              <FileText className="h-8 w-8 text-primary" />
+          <div className="mb-6">
+            <div className="flex items-center gap-3 mb-2">
+              <Badge className="bg-primary">{formData.category}</Badge>
             </div>
-            <h1 className="text-4xl font-bold text-foreground mb-3">
-              Policy Assessment Results
-            </h1>
-            <p className="text-muted-foreground text-lg">
-              {formData.title}
-            </p>
+            <h1 className="text-4xl font-bold mb-2">{formData.title}</h1>
           </div>
 
           <Card className="shadow-lg mb-6">
             <CardHeader>
               <CardTitle>Submission Details</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <p className="text-sm font-medium text-muted-foreground">Category</p>
-                  <p className="text-foreground">{formData.category}</p>
-                </div>
+            <CardContent className="space-y-4">
+              <div className="grid md:grid-cols-2 gap-4">
                 {formData.organization && (
-                  <div>
-                    <p className="text-sm font-medium text-muted-foreground">Organization</p>
-                    <p className="text-foreground">{formData.organization}</p>
+                  <div className="flex items-start gap-3">
+                    <Building2 className="h-5 w-5 text-primary mt-0.5" />
+                    <div>
+                      <p className="text-sm font-medium text-muted-foreground">Organization</p>
+                      <p className="text-foreground">{formData.organization}</p>
+                    </div>
                   </div>
                 )}
-                {formData.timeline && (
-                  <div>
-                    <p className="text-sm font-medium text-muted-foreground">Timeline</p>
-                    <p className="text-foreground">{formData.timeline}</p>
+                {formData.contact && (
+                  <div className="flex items-start gap-3">
+                    <Mail className="h-5 w-5 text-primary mt-0.5" />
+                    <div>
+                      <p className="text-sm font-medium text-muted-foreground">Contact</p>
+                      <p className="text-foreground">{formData.contact}</p>
+                    </div>
                   </div>
                 )}
                 {formData.investmentAmount && (
-                  <div>
-                    <p className="text-sm font-medium text-muted-foreground">Investment</p>
-                    <p className="text-foreground">{formData.investmentAmount}</p>
+                  <div className="flex items-start gap-3">
+                    <DollarSign className="h-5 w-5 text-primary mt-0.5" />
+                    <div>
+                      <p className="text-sm font-medium text-muted-foreground">Investment Amount</p>
+                      <p className="text-foreground">{formData.investmentAmount}</p>
+                    </div>
+                  </div>
+                )}
+                {formData.roi && (
+                  <div className="flex items-start gap-3">
+                    <TrendingUp className="h-5 w-5 text-primary mt-0.5" />
+                    <div>
+                      <p className="text-sm font-medium text-muted-foreground">Expected ROI</p>
+                      <p className="text-foreground">{formData.roi}</p>
+                    </div>
+                  </div>
+                )}
+                {formData.timeline && (
+                  <div className="flex items-start gap-3">
+                    <Clock className="h-5 w-5 text-primary mt-0.5" />
+                    <div>
+                      <p className="text-sm font-medium text-muted-foreground">Timeline</p>
+                      <p className="text-foreground">{formData.timeline}</p>
+                    </div>
                   </div>
                 )}
               </div>
+              
+              <div>
+                <p className="text-sm font-medium text-muted-foreground mb-2">Description</p>
+                <p className="text-foreground">{formData.description}</p>
+              </div>
+
+              {formData.dataTypes && (
+                <div className="flex items-start gap-3">
+                  <Shield className="h-5 w-5 text-primary mt-0.5" />
+                  <div className="flex-1">
+                    <p className="text-sm font-medium text-muted-foreground mb-2">Data Types & Sensitivity</p>
+                    <p className="text-foreground">{formData.dataTypes}</p>
+                  </div>
+                </div>
+              )}
             </CardContent>
           </Card>
 
@@ -318,29 +346,23 @@ const AssessmentResults = () => {
           ) : (
             <Card className="shadow-lg">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <CheckCircle2 className="h-5 w-5 text-primary" />
-                  Analysis Complete
-                </CardTitle>
-                <CardDescription>
-                  Relevant policies, regulations, and recommended next steps
-                </CardDescription>
+                <CardTitle>Policy Analysis</CardTitle>
               </CardHeader>
-              <CardContent className="prose prose-slate max-w-none">
+              <CardContent className="prose prose-sm max-w-none space-y-4">
                 {formatAnalysis(analysis)}
               </CardContent>
             </Card>
           )}
 
           <div className="mt-8 flex gap-4 justify-center">
-            <Button asChild size="lg">
+            <Button asChild variant="outline">
               <Link to="/search">
-                Search Related Policies
+                Search Policies
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg">
+            <Button asChild>
               <Link to="/submit">
-                Submit Another Assessment
+                Submit New Assessment
               </Link>
             </Button>
           </div>
