@@ -102,28 +102,28 @@ const Analysis = () => {
                   <div className="grid grid-cols-1 gap-2">
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("Help me generate R code for a logistic regression analysis")}
                     >
                       Help me generate R code for a logistic regression analysis
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("What statistical test should I use to compare two groups?")}
                     >
                       What statistical test should I use to compare two groups?
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("Review my analysis methodology for potential sources of bias")}
                     >
                       Review my analysis methodology for potential sources of bias
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("Help me perform thematic analysis on qualitative data")}
                     >
                       Help me perform thematic analysis on qualitative data

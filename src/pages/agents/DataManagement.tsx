@@ -102,28 +102,28 @@ const DataManagement = () => {
                   <div className="grid grid-cols-1 gap-2">
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("Help me create a data cleaning workflow for messy survey responses")}
                     >
                       Help me create a data cleaning workflow for messy survey responses
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("What's the best way to standardize date formats across multiple datasets?")}
                     >
                       What's the best way to standardize date formats across multiple datasets?
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("How can I ensure data interoperability between different systems?")}
                     >
                       How can I ensure data interoperability between different systems?
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("Create a reproducible data processing pipeline for epidemiological data")}
                     >
                       Create a reproducible data processing pipeline for epidemiological data
