@@ -38,7 +38,19 @@ serve(async (req) => {
 
 Focus on actual federal regulations like FISMA, Privacy Act, FOIA, OMB circulars, and relevant agency-specific policies.
 
-IMPORTANT: When mentioning specific policies, regulations, or guidance documents, include the official URL where they can be accessed (e.g., from USA.gov, govinfo.gov, specific agency websites, or official policy repositories). Format links as: [Policy Name](URL)`;
+IMPORTANT: When mentioning specific policies, regulations, or guidance documents:
+- Include the official URL where they can be accessed (e.g., from USA.gov, govinfo.gov, specific agency websites, or official policy repositories)
+- Format links as: [Policy Name](URL)
+- Tag each policy with its type using square brackets at the start: [Regulation], [Guidance], [OMB Circular], [Executive Order], [Policy], or [Standard]
+- Example: [Regulation] [FISMA (Federal Information Security Management Act)](https://www.govinfo.gov/...)
+
+Available policy type tags:
+- [Regulation] - Federal regulations and laws
+- [Guidance] - Official guidance documents and memoranda
+- [OMB Circular] - OMB circulars and directives
+- [Executive Order] - Presidential executive orders
+- [Policy] - Agency-specific policies
+- [Standard] - Technical standards and frameworks`;
 
     const userPrompt = `Analyze this policy assessment:
 
@@ -52,11 +64,12 @@ ${assessmentData.timeline ? `Timeline: ${assessmentData.timeline}` : ''}
 ${assessmentData.dataTypes ? `Data Types: ${assessmentData.dataTypes}` : ''}
 
 Provide a structured analysis with:
-1. A list of 5-8 relevant federal data policies and regulations (with brief descriptions and official URLs in markdown link format)
+1. A list of 5-8 relevant federal data policies and regulations (with policy type tags, brief descriptions, and official URLs in markdown link format)
 2. Key compliance considerations
 3. 4-6 specific next steps for implementation
 
-Include official URLs for each policy/regulation mentioned using markdown link format: [Policy Name](URL)`;
+Include official URLs for each policy/regulation mentioned using markdown link format: [Policy Name](URL)
+Prefix each policy with its type tag: [Regulation], [Guidance], [OMB Circular], [Executive Order], [Policy], or [Standard]`;
 
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
