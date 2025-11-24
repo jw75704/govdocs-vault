@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
-import { Bot, Database, ClipboardList, FlaskConical, LineChart, Search, MessageSquare, Loader2, Check } from "lucide-react";
+import { Bot, Database, ClipboardList, FlaskConical, LineChart, Search, MessageSquare, Loader2, Check, User } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const aiAgents = [
@@ -78,44 +78,31 @@ const suggestedPrompts = [
 ];
 
 const ModelContextProtocol = () => {
-  const [prompt, setPrompt] = useState("");
-  const [response, setResponse] = useState("");
+  const [messages, setMessages] = useState<Array<{ role: 'user' | 'assistant'; content: string }>>([]);
+  const [input, setInput] = useState("");
   const [recommendedAgents, setRecommendedAgents] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
 
   const handleSubmit = async () => {
-    if (!prompt.trim()) {
-      toast({
-        title: "Error",
-        description: "Please enter a prompt",
-        variant: "destructive",
-      });
-      return;
-    }
+    if (!input.trim()) return;
 
+    const userMessage = { role: 'user' as const, content: input };
+    setMessages(prev => [...prev, userMessage]);
+    setInput("");
     setIsLoading(true);
-    setResponse("");
-    setRecommendedAgents([]);
 
     try {
       const { data, error } = await supabase.functions.invoke('process-mcp-prompt', {
-        body: { prompt }
+        body: { prompt: input }
       });
 
       if (error) throw error;
+      if (data?.error) throw new Error(data.error);
 
-      if (data?.error) {
-        throw new Error(data.error);
-      }
-
-      setResponse(data.response);
+      setMessages(prev => [...prev, { role: 'assistant', content: data.response }]);
       setRecommendedAgents(data.recommendedAgents || []);
-      toast({
-        title: "Success",
-        description: "AI response generated",
-      });
     } catch (error) {
       console.error('Error processing prompt:', error);
       toast({
@@ -145,104 +132,127 @@ const ModelContextProtocol = () => {
           </p>
         </div>
 
-        {/* Prompt Input Section */}
-        <div className="mb-16">
-          <Card>
-            <CardHeader>
-              <CardTitle>Enter Your Prompt</CardTitle>
-              <CardDescription>
-                Describe what you need help with, and our AI agents will assist you
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <Textarea
-                  placeholder="E.g., Help me design a data collection strategy for a multi-state disease surveillance program..."
-                  value={prompt}
-                  onChange={(e) => setPrompt(e.target.value)}
-                  className="min-h-[120px] resize-none"
-                />
-                <div>
-                  <p className="text-sm text-muted-foreground mb-2">Suggested prompts:</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
+        {/* Chat Interface */}
+        <Card className="h-[600px] flex flex-col mb-16">
+          <CardHeader>
+            <CardTitle>Chat with EpiAI Advisor</CardTitle>
+            <CardDescription>
+              Describe what you need help with, and our AI will recommend the best agents for your needs
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex-1 flex flex-col">
+            <div className="flex-1 overflow-y-auto space-y-4 mb-4">
+              {messages.length === 0 && (
+                <div className="space-y-4 py-8">
+                  <p className="text-center text-muted-foreground">
+                    Try one of these prompts to get started:
+                  </p>
+                  <div className="grid grid-cols-1 gap-2">
                     {suggestedPrompts.map((suggestedPrompt, index) => (
-                      <button
+                      <Button
                         key={index}
-                        onClick={() => setPrompt(suggestedPrompt)}
-                        className="px-3 py-1.5 text-xs rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors max-w-xs truncate"
-                        title={suggestedPrompt}
+                        variant="outline"
+                        className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                        onClick={() => setInput(suggestedPrompt)}
                       >
                         {suggestedPrompt}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 </div>
-                <div className="flex justify-end">
-                  <Button size="lg" onClick={handleSubmit} disabled={isLoading}>
-                    {isLoading ? (
-                      <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Processing...
-                      </>
-                    ) : (
-                      "Submit Prompt"
-                    )}
-                  </Button>
+              )}
+              {messages.map((message, idx) => (
+                <div
+                  key={idx}
+                  className={`flex gap-3 ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                >
+                  {message.role === 'assistant' && (
+                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <Bot className="h-5 w-5 text-primary" />
+                    </div>
+                  )}
+                  <div
+                    className={`max-w-[80%] rounded-lg p-4 ${
+                      message.role === 'user'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-muted text-foreground'
+                    }`}
+                  >
+                    <div className="text-sm whitespace-pre-wrap space-y-4">
+                      {message.content.replace(/\*/g, '').split('\n\n').map((section, sectionIdx) => {
+                        const lines = section.split('\n').filter(line => line.trim());
+                        
+                        const isAgentSection = lines[0]?.match(/^\d+\./) || 
+                          aiAgents.some(agent => lines[0]?.includes(agent.title));
+                        
+                        if (isAgentSection) {
+                          const title = lines[0];
+                          const details = lines.slice(1);
+                          
+                          return (
+                            <div key={sectionIdx} className="space-y-2">
+                              <h3 className="font-semibold">{title}</h3>
+                              {details.length > 0 && (
+                                <ul className="ml-6 space-y-1">
+                                  {details.map((detail, detailIdx) => (
+                                    <li key={detailIdx} className="flex items-start gap-2">
+                                      <div className="h-1.5 w-1.5 rounded-full bg-primary flex-shrink-0 mt-2" />
+                                      <span>{detail.trim().replace(/^[-•]\s*/, '')}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                            </div>
+                          );
+                        }
+                        
+                        return (
+                          <p key={sectionIdx} className="leading-relaxed">
+                            {lines.join(' ')}
+                          </p>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  {message.role === 'user' && (
+                    <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
+                      <User className="h-5 w-5 text-secondary-foreground" />
+                    </div>
+                  )}
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+              ))}
+              {isLoading && (
+                <div className="flex gap-3 justify-start">
+                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Bot className="h-5 w-5 text-primary" />
+                  </div>
+                  <div className="bg-muted rounded-lg p-4">
+                    <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                  </div>
+                </div>
+              )}
+            </div>
 
-        {/* AI Response Section */}
-        {response && (
-          <div className="mb-16">
-            <Card>
-              <CardHeader>
-                <CardTitle>AI Response</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {response.replace(/\*/g, '').split('\n\n').map((section, idx) => {
-                    const lines = section.split('\n').filter(line => line.trim());
-                    
-                    // Check if this section is an agent (starts with number or contains agent keywords)
-                    const isAgentSection = lines[0]?.match(/^\d+\./) || 
-                      aiAgents.some(agent => lines[0]?.includes(agent.title));
-                    
-                    if (isAgentSection) {
-                      const title = lines[0];
-                      const details = lines.slice(1);
-                      
-                      return (
-                        <div key={idx} className="space-y-2">
-                          <h3 className="font-semibold text-foreground">{title}</h3>
-                          {details.length > 0 && (
-                            <ul className="ml-6 space-y-1">
-                              {details.map((detail, detailIdx) => (
-                                <li key={detailIdx} className="flex items-start gap-2 text-sm text-muted-foreground">
-                                  <div className="h-1.5 w-1.5 rounded-full bg-primary flex-shrink-0 mt-2" />
-                                  <span>{detail.trim().replace(/^[-•]\s*/, '')}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </div>
-                      );
-                    }
-                    
-                    // Regular paragraph text
-                    return (
-                      <p key={idx} className="text-sm text-foreground leading-relaxed">
-                        {lines.join(' ')}
-                      </p>
-                    );
-                  })}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        )}
+            <div className="flex gap-2">
+              <Textarea
+                placeholder="Describe your project or challenge..."
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSubmit();
+                  }
+                }}
+                className="resize-none"
+                rows={3}
+              />
+              <Button onClick={handleSubmit} disabled={isLoading || !input.trim()}>
+                Send
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* AI Agents Section */}
         <div>
