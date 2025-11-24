@@ -92,37 +92,119 @@ const AssessmentResults = () => {
     const sections = text.split(/\n(?=\d+\.|#{1,3}\s)/);
     
     const convertLinksToHtml = (text: string) => {
-      // Convert markdown links [text](url) to clickable links
+      // First, extract and convert policy type badges
+      const badgeRegex = /\[(Regulation|Guidance|OMB Circular|Executive Order|Policy|Standard)\]/g;
       const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
+      
+      const getBadgeColor = (type: string) => {
+        const colors: Record<string, string> = {
+          'Regulation': 'bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/20',
+          'Guidance': 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20',
+          'OMB Circular': 'bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/20',
+          'Executive Order': 'bg-green-500/10 text-green-700 dark:text-green-400 border-green-500/20',
+          'Policy': 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20',
+          'Standard': 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border-cyan-500/20',
+        };
+        return colors[type] || 'bg-gray-500/10 text-gray-700 dark:text-gray-400 border-gray-500/20';
+      };
+      
       const parts: (string | JSX.Element)[] = [];
       let lastIndex = 0;
-      let match;
+      let keyCounter = 0;
       
-      while ((match = linkRegex.exec(text)) !== null) {
-        // Add text before the link
-        if (match.index > lastIndex) {
-          parts.push(text.substring(lastIndex, match.index));
-        }
-        
-        // Add the link
-        parts.push(
-          <a
-            key={match.index}
-            href={match[2]}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:underline font-medium"
-          >
-            {match[1]}
-          </a>
-        );
-        
-        lastIndex = match.index + match[0].length;
+      // First pass: handle policy type badges
+      let workingText = text;
+      const badges: Array<{ index: number; type: string; key: number }> = [];
+      let badgeMatch;
+      
+      while ((badgeMatch = badgeRegex.exec(text)) !== null) {
+        badges.push({
+          index: badgeMatch.index,
+          type: badgeMatch[1],
+          key: keyCounter++
+        });
       }
       
-      // Add remaining text
-      if (lastIndex < text.length) {
-        parts.push(text.substring(lastIndex));
+      // Second pass: handle links and badges together
+      let currentPos = 0;
+      
+      badges.forEach((badge) => {
+        // Add text before badge
+        if (badge.index > currentPos) {
+          const textBefore = text.substring(currentPos, badge.index);
+          // Check for links in this text
+          let linkMatch;
+          let lastLinkIndex = 0;
+          const linkRegexLocal = /\[([^\]]+)\]\(([^)]+)\)/g;
+          
+          while ((linkMatch = linkRegexLocal.exec(textBefore)) !== null) {
+            if (linkMatch.index > lastLinkIndex) {
+              parts.push(textBefore.substring(lastLinkIndex, linkMatch.index));
+            }
+            parts.push(
+              <a
+                key={`link-${keyCounter++}`}
+                href={linkMatch[2]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline font-medium"
+              >
+                {linkMatch[1]}
+              </a>
+            );
+            lastLinkIndex = linkMatch.index + linkMatch[0].length;
+          }
+          
+          if (lastLinkIndex < textBefore.length) {
+            parts.push(textBefore.substring(lastLinkIndex));
+          }
+        }
+        
+        // Add badge
+        parts.push(
+          <span
+            key={`badge-${badge.key}`}
+            className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border mr-2 ${getBadgeColor(badge.type)}`}
+          >
+            {badge.type}
+          </span>
+        );
+        
+        currentPos = badge.index + badge.type.length + 2; // +2 for the brackets
+      });
+      
+      // Handle remaining text and links
+      if (currentPos < text.length) {
+        const remainingText = text.substring(currentPos);
+        let linkMatch;
+        let lastLinkIndex = 0;
+        
+        while ((linkMatch = linkRegex.exec(remainingText)) !== null) {
+          // Add text before link
+          if (linkMatch.index > lastLinkIndex) {
+            parts.push(remainingText.substring(lastLinkIndex, linkMatch.index));
+          }
+          
+          // Add link
+          parts.push(
+            <a
+              key={`link-${keyCounter++}`}
+              href={linkMatch[2]}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline font-medium"
+            >
+              {linkMatch[1]}
+            </a>
+          );
+          
+          lastLinkIndex = linkMatch.index + linkMatch[0].length;
+        }
+        
+        // Add remaining text after last link
+        if (lastLinkIndex < remainingText.length) {
+          parts.push(remainingText.substring(lastLinkIndex));
+        }
       }
       
       return parts.length > 0 ? parts : text;
