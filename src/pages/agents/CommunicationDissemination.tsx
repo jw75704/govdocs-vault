@@ -5,7 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
-import { MessageSquare, Loader2, User, Bot, RotateCcw } from "lucide-react";
+import TypingIndicator from "@/components/TypingIndicator";
+import { MessageSquare, User, Bot, RotateCcw } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
@@ -163,7 +164,7 @@ const CommunicationDissemination = () => {
                     <Bot className="h-5 w-5 text-primary" />
                   </div>
                   <div className="bg-muted rounded-lg p-4">
-                    <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                    <TypingIndicator />
                   </div>
                 </div>
               )}
