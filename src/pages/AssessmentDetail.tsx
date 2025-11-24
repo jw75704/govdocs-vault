@@ -113,6 +113,43 @@ const AssessmentDetail = () => {
   const formatAnalysis = (text: string) => {
     if (!text) return [];
     
+    const convertLinksToHtml = (text: string) => {
+      // Convert markdown links [text](url) to clickable links
+      const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
+      const parts: (string | JSX.Element)[] = [];
+      let lastIndex = 0;
+      let match;
+      
+      while ((match = linkRegex.exec(text)) !== null) {
+        // Add text before the link
+        if (match.index > lastIndex) {
+          parts.push(text.substring(lastIndex, match.index));
+        }
+        
+        // Add the link
+        parts.push(
+          <a
+            key={match.index}
+            href={match[2]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:underline font-medium"
+          >
+            {match[1]}
+          </a>
+        );
+        
+        lastIndex = match.index + match[0].length;
+      }
+      
+      // Add remaining text
+      if (lastIndex < text.length) {
+        parts.push(text.substring(lastIndex));
+      }
+      
+      return parts.length > 0 ? parts : text;
+    };
+    
     const sections = text.split('\n\n');
     return sections.map((section, index) => {
       const lines = section.split('\n');
@@ -123,22 +160,22 @@ const AssessmentDetail = () => {
         return (
           <ul key={index} className="space-y-2 ml-4">
             {lines.map((line, i) => (
-              <li key={i} className="text-foreground/90">{line}</li>
+              <li key={i} className="text-foreground/90">{convertLinksToHtml(line)}</li>
             ))}
           </ul>
         );
       } else if (isHeading) {
         return (
           <div key={index}>
-            <h3 className="text-lg font-semibold text-foreground mb-2">{lines[0]}</h3>
+            <h3 className="text-lg font-semibold text-foreground mb-2">{convertLinksToHtml(lines[0])}</h3>
             {lines.slice(1).map((line, i) => (
-              <p key={i} className="text-foreground/90">{line}</p>
+              <p key={i} className="text-foreground/90">{convertLinksToHtml(line)}</p>
             ))}
           </div>
         );
       }
       
-      return <p key={index} className="text-foreground/90">{section}</p>;
+      return <p key={index} className="text-foreground/90">{convertLinksToHtml(section)}</p>;
     });
   };
 
