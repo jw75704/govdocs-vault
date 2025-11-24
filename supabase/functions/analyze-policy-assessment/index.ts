@@ -36,7 +36,9 @@ serve(async (req) => {
 2. Compliance requirements and considerations
 3. Suggested next steps for implementation
 
-Focus on actual federal regulations like FISMA, Privacy Act, FOIA, OMB circulars, and relevant agency-specific policies.`;
+Focus on actual federal regulations like FISMA, Privacy Act, FOIA, OMB circulars, and relevant agency-specific policies.
+
+IMPORTANT: When mentioning specific policies, regulations, or guidance documents, include the official URL where they can be accessed (e.g., from USA.gov, govinfo.gov, specific agency websites, or official policy repositories). Format links as: [Policy Name](URL)`;
 
     const userPrompt = `Analyze this policy assessment:
 
@@ -50,9 +52,11 @@ ${assessmentData.timeline ? `Timeline: ${assessmentData.timeline}` : ''}
 ${assessmentData.dataTypes ? `Data Types: ${assessmentData.dataTypes}` : ''}
 
 Provide a structured analysis with:
-1. A list of 5-8 relevant federal data policies and regulations (with brief descriptions)
+1. A list of 5-8 relevant federal data policies and regulations (with brief descriptions and official URLs in markdown link format)
 2. Key compliance considerations
-3. 4-6 specific next steps for implementation`;
+3. 4-6 specific next steps for implementation
+
+Include official URLs for each policy/regulation mentioned using markdown link format: [Policy Name](URL)`;
 
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
