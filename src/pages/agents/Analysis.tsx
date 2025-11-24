@@ -77,8 +77,40 @@ const Analysis = () => {
           <CardContent className="flex-1 flex flex-col">
             <div className="flex-1 overflow-y-auto space-y-4 mb-4">
               {messages.length === 0 && (
-                <div className="text-center text-muted-foreground py-12">
-                  Ask me about statistical analysis, thematic analysis, code generation, or bias detection.
+                <div className="space-y-4 py-8">
+                  <p className="text-center text-muted-foreground">
+                    Try one of these prompts to get started:
+                  </p>
+                  <div className="grid grid-cols-1 gap-2">
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("Help me generate R code for a logistic regression analysis")}
+                    >
+                      Help me generate R code for a logistic regression analysis
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("What statistical test should I use to compare two groups?")}
+                    >
+                      What statistical test should I use to compare two groups?
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("Review my analysis methodology for potential sources of bias")}
+                    >
+                      Review my analysis methodology for potential sources of bias
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      onClick={() => setInput("Help me perform thematic analysis on qualitative data")}
+                    >
+                      Help me perform thematic analysis on qualitative data
+                    </Button>
+                  </div>
                 </div>
               )}
               {messages.map((message, idx) => (
