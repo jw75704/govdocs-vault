@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
-import { Search, Loader2, User, Bot } from "lucide-react";
+import { Search, Loader2, User, Bot, RotateCcw } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
@@ -47,6 +47,11 @@ const FieldInvestigation = () => {
     }
   };
 
+  const handleClearChat = () => {
+    setMessages([]);
+    setInput("");
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -72,7 +77,20 @@ const FieldInvestigation = () => {
 
         <Card className="h-[600px] flex flex-col overflow-hidden">
           <CardHeader className="flex-shrink-0">
-            <CardTitle>Chat with Field Investigation AI</CardTitle>
+            <div className="flex items-center justify-between">
+              <CardTitle>Chat with Field Investigation AI</CardTitle>
+              {messages.length > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleClearChat}
+                  className="flex items-center gap-2"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                  Clear Chat
+                </Button>
+              )}
+            </div>
           </CardHeader>
           <CardContent className="flex-1 flex flex-col overflow-hidden">
             <div className="flex-1 overflow-y-auto space-y-4 mb-4 px-1">
