@@ -3,10 +3,9 @@ import { useLocation, useNavigate, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, ArrowLeft, FileText, CheckCircle2, Building2, Mail, DollarSign, TrendingUp, Clock, Shield } from "lucide-react";
+import { Loader2, ArrowLeft, FileText, CheckCircle2 } from "lucide-react";
 
 interface FormData {
   title: string;
@@ -90,7 +89,7 @@ const AssessmentResults = () => {
   }, [formData, navigate, toast]);
 
   const formatAnalysis = (text: string) => {
-    if (!text) return [];
+    const sections = text.split(/\n(?=\d+\.|#{1,3}\s)/);
     
     const convertLinksToHtml = (text: string) => {
       // First, extract and convert policy type badges
@@ -110,9 +109,11 @@ const AssessmentResults = () => {
       };
       
       const parts: (string | JSX.Element)[] = [];
+      let lastIndex = 0;
       let keyCounter = 0;
       
       // First pass: handle policy type badges
+      let workingText = text;
       const badges: Array<{ index: number; type: string; key: number }> = [];
       let badgeMatch;
       
@@ -209,43 +210,36 @@ const AssessmentResults = () => {
       return parts.length > 0 ? parts : text;
     };
     
-    const sections = text.split('\n\n');
     return sections.map((section, index) => {
-      const lines = section.split('\n');
-      const isNumberedList = lines[0]?.match(/^\d+\./);
-      const isHeading = lines[0]?.match(/^[A-Z\s]+:$/);
+      const lines = section.trim().split('\n');
+      const isNumberedSection = /^\d+\./.test(lines[0]);
+      const isHeading = /^#{1,3}\s/.test(lines[0]);
       
-      // Check if this section contains policy listings (lines starting with dashes or are continuation lines)
-      const isPolicyList = lines.some(line => line.trim().startsWith('-') || line.match(/^\[(?:Regulation|Guidance|OMB Circular|Executive Order|Policy|Standard)\]/));
-      
-      if (isNumberedList) {
-        return (
-          <ul key={index} className="space-y-2 ml-4">
-            {lines.map((line, i) => (
-              <li key={i} className="text-foreground/90">{convertLinksToHtml(line)}</li>
-            ))}
-          </ul>
-        );
-      } else if (isHeading) {
+      if (isHeading) {
+        const headingText = lines[0].replace(/^#{1,3}\s/, '');
         return (
           <div key={index} className="mb-6 mt-6">
-            <h3 className="text-2xl font-bold text-foreground mb-3">{convertLinksToHtml(lines[0])}</h3>
+            <h3 className="text-2xl font-bold text-foreground mb-3">{convertLinksToHtml(headingText)}</h3>
             {lines.slice(1).map((line, i) => (
-              <p key={i} className="text-foreground/90">{convertLinksToHtml(line)}</p>
+              <p key={i} className="text-muted-foreground mb-2">{convertLinksToHtml(line)}</p>
             ))}
           </div>
         );
-      } else if (isPolicyList) {
+      }
+      
+      if (isNumberedSection) {
         return (
-          <ul key={index} className="list-disc ml-6 space-y-2">
-            {lines.filter(line => line.trim()).map((line, i) => (
-              <li key={i} className="text-foreground/90">{convertLinksToHtml(line.replace(/^-\s*/, ''))}</li>
-            ))}
-          </ul>
+          <div key={index} className="mb-3 pl-4">
+            <p className="text-foreground leading-relaxed">{convertLinksToHtml(section)}</p>
+          </div>
         );
       }
       
-      return <p key={index} className="text-foreground/90">{convertLinksToHtml(section)}</p>;
+      return (
+        <p key={index} className="text-muted-foreground mb-3 leading-relaxed">
+          {convertLinksToHtml(section)}
+        </p>
+      );
     });
   };
 
@@ -270,80 +264,47 @@ const AssessmentResults = () => {
             </Link>
           </Button>
 
-          <div className="mb-6">
-            <div className="flex items-center gap-3 mb-2">
-              <Badge className="bg-primary">{formData.category}</Badge>
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+              <FileText className="h-8 w-8 text-primary" />
             </div>
-            <h1 className="text-4xl font-bold mb-2">{formData.title}</h1>
+            <h1 className="text-4xl font-bold text-foreground mb-3">
+              Policy Assessment Results
+            </h1>
+            <p className="text-muted-foreground text-lg">
+              {formData.title}
+            </p>
           </div>
 
           <Card className="shadow-lg mb-6">
             <CardHeader>
               <CardTitle>Submission Details</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid md:grid-cols-2 gap-4">
+            <CardContent className="space-y-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <p className="text-sm font-medium text-muted-foreground">Category</p>
+                  <p className="text-foreground">{formData.category}</p>
+                </div>
                 {formData.organization && (
-                  <div className="flex items-start gap-3">
-                    <Building2 className="h-5 w-5 text-primary mt-0.5" />
-                    <div>
-                      <p className="text-sm font-medium text-muted-foreground">Organization</p>
-                      <p className="text-foreground">{formData.organization}</p>
-                    </div>
-                  </div>
-                )}
-                {formData.contact && (
-                  <div className="flex items-start gap-3">
-                    <Mail className="h-5 w-5 text-primary mt-0.5" />
-                    <div>
-                      <p className="text-sm font-medium text-muted-foreground">Contact</p>
-                      <p className="text-foreground">{formData.contact}</p>
-                    </div>
-                  </div>
-                )}
-                {formData.investmentAmount && (
-                  <div className="flex items-start gap-3">
-                    <DollarSign className="h-5 w-5 text-primary mt-0.5" />
-                    <div>
-                      <p className="text-sm font-medium text-muted-foreground">Investment Amount</p>
-                      <p className="text-foreground">{formData.investmentAmount}</p>
-                    </div>
-                  </div>
-                )}
-                {formData.roi && (
-                  <div className="flex items-start gap-3">
-                    <TrendingUp className="h-5 w-5 text-primary mt-0.5" />
-                    <div>
-                      <p className="text-sm font-medium text-muted-foreground">Expected ROI</p>
-                      <p className="text-foreground">{formData.roi}</p>
-                    </div>
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">Organization</p>
+                    <p className="text-foreground">{formData.organization}</p>
                   </div>
                 )}
                 {formData.timeline && (
-                  <div className="flex items-start gap-3">
-                    <Clock className="h-5 w-5 text-primary mt-0.5" />
-                    <div>
-                      <p className="text-sm font-medium text-muted-foreground">Timeline</p>
-                      <p className="text-foreground">{formData.timeline}</p>
-                    </div>
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">Timeline</p>
+                    <p className="text-foreground">{formData.timeline}</p>
+                  </div>
+                )}
+                {formData.investmentAmount && (
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">Investment</p>
+                    <p className="text-foreground">{formData.investmentAmount}</p>
                   </div>
                 )}
               </div>
-              
-              <div>
-                <p className="text-sm font-medium text-muted-foreground mb-2">Description</p>
-                <p className="text-foreground">{formData.description}</p>
-              </div>
-
-              {formData.dataTypes && (
-                <div className="flex items-start gap-3">
-                  <Shield className="h-5 w-5 text-primary mt-0.5" />
-                  <div className="flex-1">
-                    <p className="text-sm font-medium text-muted-foreground mb-2">Data Types & Sensitivity</p>
-                    <p className="text-foreground">{formData.dataTypes}</p>
-                  </div>
-                </div>
-              )}
             </CardContent>
           </Card>
 
@@ -357,23 +318,29 @@ const AssessmentResults = () => {
           ) : (
             <Card className="shadow-lg">
               <CardHeader>
-                <CardTitle>Policy Analysis</CardTitle>
+                <CardTitle className="flex items-center gap-2">
+                  <CheckCircle2 className="h-5 w-5 text-primary" />
+                  Analysis Complete
+                </CardTitle>
+                <CardDescription>
+                  Relevant policies, regulations, and recommended next steps
+                </CardDescription>
               </CardHeader>
-              <CardContent className="prose prose-sm max-w-none space-y-4">
+              <CardContent className="prose prose-slate max-w-none">
                 {formatAnalysis(analysis)}
               </CardContent>
             </Card>
           )}
 
           <div className="mt-8 flex gap-4 justify-center">
-            <Button asChild variant="outline">
+            <Button asChild size="lg">
               <Link to="/search">
-                Search Policies
+                Search Related Policies
               </Link>
             </Button>
-            <Button asChild>
+            <Button asChild variant="outline" size="lg">
               <Link to="/submit">
-                Submit New Assessment
+                Submit Another Assessment
               </Link>
             </Button>
           </div>
