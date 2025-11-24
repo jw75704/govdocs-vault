@@ -166,8 +166,8 @@ const AssessmentDetail = () => {
         );
       } else if (isHeading) {
         return (
-          <div key={index}>
-            <h3 className="text-lg font-semibold text-foreground mb-2">{convertLinksToHtml(lines[0])}</h3>
+          <div key={index} className="mb-6 mt-6">
+            <h3 className="text-2xl font-bold text-foreground mb-3">{convertLinksToHtml(lines[0])}</h3>
             {lines.slice(1).map((line, i) => (
               <p key={i} className="text-foreground/90">{convertLinksToHtml(line)}</p>
             ))}

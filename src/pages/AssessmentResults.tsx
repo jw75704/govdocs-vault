@@ -136,8 +136,8 @@ const AssessmentResults = () => {
       if (isHeading) {
         const headingText = lines[0].replace(/^#{1,3}\s/, '');
         return (
-          <div key={index} className="mb-4">
-            <h3 className="text-lg font-semibold text-foreground mb-2">{convertLinksToHtml(headingText)}</h3>
+          <div key={index} className="mb-6 mt-6">
+            <h3 className="text-2xl font-bold text-foreground mb-3">{convertLinksToHtml(headingText)}</h3>
             {lines.slice(1).map((line, i) => (
               <p key={i} className="text-muted-foreground mb-2">{convertLinksToHtml(line)}</p>
             ))}
