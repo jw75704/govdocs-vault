@@ -7,11 +7,13 @@ import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import { Bot, Database, ClipboardList, FlaskConical, LineChart, Search, MessageSquare, Loader2, Check } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const aiAgents = [
   {
     icon: Database,
     title: "Data Management",
+    path: "/agents/data-management",
     bullets: [
       "Supports clean, standardized, and interoperable data across systems",
       "Enables consistent and reproducible workflows"
@@ -20,6 +22,7 @@ const aiAgents = [
   {
     icon: ClipboardList,
     title: "Data Collection",
+    path: "/agents/data-collection",
     bullets: [
       "Facilitates the capture and transcription of data",
       "Integrates high-quality primary and secondary data sources"
@@ -28,6 +31,7 @@ const aiAgents = [
   {
     icon: FlaskConical,
     title: "Study Design",
+    path: "/agents/study-design",
     bullets: [
       "Assists in formulating research questions and study designs",
       "Suggests statistical methods",
@@ -37,6 +41,7 @@ const aiAgents = [
   {
     icon: LineChart,
     title: "Analysis",
+    path: "/agents/analysis",
     bullets: [
       "Accelerates code generation",
       "Supports statistical and thematic analysis",
@@ -46,6 +51,7 @@ const aiAgents = [
   {
     icon: Search,
     title: "Field Investigation and Surveillance",
+    path: "/agents/field-investigation",
     bullets: [
       "Supports outbreak investigation and real-time surveillance",
       "Enables predictive modeling",
@@ -55,6 +61,7 @@ const aiAgents = [
   {
     icon: MessageSquare,
     title: "Communication and Dissemination",
+    path: "/agents/communication-dissemination",
     bullets: [
       "Streamlines writing, publishing, and communication",
       "Generates tailored outputs for journals, conferences, and policy audiences"
@@ -76,6 +83,7 @@ const ModelContextProtocol = () => {
   const [recommendedAgents, setRecommendedAgents] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   const handleSubmit = async () => {
     if (!prompt.trim()) {
@@ -251,7 +259,8 @@ const ModelContextProtocol = () => {
               return (
                 <Card 
                   key={index} 
-                  className={`hover:shadow-lg transition-all ${isRecommended ? 'ring-2 ring-primary' : ''}`}
+                  className={`hover:shadow-lg transition-all cursor-pointer ${isRecommended ? 'ring-2 ring-primary' : ''}`}
+                  onClick={() => navigate(agent.path)}
                 >
                   <CardHeader>
                     <div className="flex items-start justify-between mb-3">
