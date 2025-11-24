@@ -102,28 +102,28 @@ const StudyDesign = () => {
                   <div className="grid grid-cols-1 gap-2">
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("Help me formulate a research question for studying disease prevalence")}
                     >
                       Help me formulate a research question for studying disease prevalence
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("What study design is best for evaluating an intervention's effectiveness?")}
                     >
                       What study design is best for evaluating an intervention's effectiveness?
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("Assess potential sources of selection bias in my cohort study")}
                     >
                       Assess potential sources of selection bias in my cohort study
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("Suggest appropriate statistical methods for my case-control study")}
                     >
                       Suggest appropriate statistical methods for my case-control study

@@ -102,28 +102,28 @@ const DataCollection = () => {
                   <div className="grid grid-cols-1 gap-2">
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("What's the best strategy for collecting longitudinal health data?")}
                     >
                       What's the best strategy for collecting longitudinal health data?
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("Help me design a survey instrument for patient interviews")}
                     >
                       Help me design a survey instrument for patient interviews
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("How can I integrate data from multiple electronic health record systems?")}
                     >
                       How can I integrate data from multiple electronic health record systems?
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("What tools can I use for audio transcription of qualitative interviews?")}
                     >
                       What tools can I use for audio transcription of qualitative interviews?

@@ -102,28 +102,28 @@ const FieldInvestigation = () => {
                   <div className="grid grid-cols-1 gap-2">
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("Guide me through the steps of conducting an outbreak investigation")}
                     >
                       Guide me through the steps of conducting an outbreak investigation
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("What surveillance system is best for tracking emerging infectious diseases?")}
                     >
                       What surveillance system is best for tracking emerging infectious diseases?
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("Help me build a predictive model for disease outbreak forecasting")}
                     >
                       Help me build a predictive model for disease outbreak forecasting
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal"
+                      className="h-auto py-3 px-4 text-left justify-start whitespace-normal hover:bg-prompt-hover hover:text-prompt-hover-foreground"
                       onClick={() => setInput("What geospatial tools should I use to map disease clusters?")}
                     >
                       What geospatial tools should I use to map disease clusters?
