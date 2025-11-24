@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
-import { Bot, Database, ClipboardList, FlaskConical, LineChart, Search, MessageSquare, Loader2, Check, User } from "lucide-react";
+import { Bot, Database, ClipboardList, FlaskConical, LineChart, Search, MessageSquare, Loader2, Check, User, RotateCcw } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const aiAgents = [
@@ -115,6 +115,12 @@ const ModelContextProtocol = () => {
     }
   };
 
+  const handleClearChat = () => {
+    setMessages([]);
+    setRecommendedAgents([]);
+    setInput("");
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -182,10 +188,25 @@ const ModelContextProtocol = () => {
         {/* Chat Interface */}
         <Card className="h-[600px] flex flex-col">
           <CardHeader>
-            <CardTitle>Chat with EpiAI Advisor</CardTitle>
-            <CardDescription>
-              Describe what you need help with, and our AI will recommend the best agents for your needs
-            </CardDescription>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle>Chat with EpiAI Advisor</CardTitle>
+                <CardDescription>
+                  Describe what you need help with, and our AI will recommend the best agents for your needs
+                </CardDescription>
+              </div>
+              {messages.length > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleClearChat}
+                  className="flex items-center gap-2"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                  Clear Chat
+                </Button>
+              )}
+            </div>
           </CardHeader>
           <CardContent className="flex-1 flex flex-col">
             <div className="flex-1 overflow-y-auto space-y-4 mb-4">
