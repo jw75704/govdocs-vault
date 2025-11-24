@@ -284,15 +284,19 @@ const ModelContextProtocol = () => {
               <Textarea
                 placeholder="Describe your project or challenge..."
                 value={input}
-                onChange={(e) => setInput(e.target.value)}
+                onChange={(e) => {
+                  setInput(e.target.value);
+                  e.target.style.height = 'auto';
+                  e.target.style.height = e.target.scrollHeight + 'px';
+                }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && !e.shiftKey) {
                     e.preventDefault();
                     handleSubmit();
                   }
                 }}
-                className="resize-none"
-                rows={3}
+                className="resize-none min-h-[80px] max-h-[200px] overflow-y-auto"
+                rows={1}
               />
               <Button onClick={handleSubmit} disabled={isLoading || !input.trim()}>
                 Send
