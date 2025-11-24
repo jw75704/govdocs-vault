@@ -147,55 +147,8 @@ const ModelContextProtocol = () => {
           </p>
         </div>
 
-        {/* AI Agents Section */}
-        <div className="mb-16">
-          <h2 className="text-2xl font-semibold text-foreground mb-6 text-center">
-            Available AI Agents
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {aiAgents.map((agent, index) => {
-              const Icon = agent.icon;
-              const isRecommended = recommendedAgents.some(
-                recAgent => recAgent.toLowerCase().includes(agent.title.toLowerCase()) || 
-                agent.title.toLowerCase().includes(recAgent.toLowerCase())
-              );
-              return (
-                <Card 
-                  key={index} 
-                  className={`hover:shadow-lg transition-all cursor-pointer ${isRecommended ? 'ring-2 ring-primary' : ''}`}
-                  onClick={() => navigate(agent.path)}
-                >
-                  <CardHeader>
-                    <div className="flex items-start justify-between mb-3">
-                      <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                        <Icon className="h-6 w-6 text-primary" />
-                      </div>
-                      {isRecommended && (
-                        <Badge className="bg-primary text-primary-foreground">
-                          Recommended
-                        </Badge>
-                      )}
-                    </div>
-                    <CardTitle className="text-lg">{agent.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2">
-                      {agent.bullets.map((bullet, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
-                          <Check className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
-
         {/* Chat Interface */}
-        <Card className="h-[600px] flex flex-col overflow-hidden">
+        <Card className="h-[600px] flex flex-col overflow-hidden mb-16">
           <CardHeader className="flex-shrink-0">
             <div className="flex items-center justify-between">
               <div>
@@ -335,6 +288,53 @@ const ModelContextProtocol = () => {
             </div>
           </CardContent>
         </Card>
+
+        {/* AI Agents Section */}
+        <div>
+          <h2 className="text-2xl font-semibold text-foreground mb-6 text-center">
+            Available AI Agents
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {aiAgents.map((agent, index) => {
+              const Icon = agent.icon;
+              const isRecommended = recommendedAgents.some(
+                recAgent => recAgent.toLowerCase().includes(agent.title.toLowerCase()) || 
+                agent.title.toLowerCase().includes(recAgent.toLowerCase())
+              );
+              return (
+                <Card 
+                  key={index} 
+                  className={`hover:shadow-lg transition-all cursor-pointer ${isRecommended ? 'ring-2 ring-primary' : ''}`}
+                  onClick={() => navigate(agent.path)}
+                >
+                  <CardHeader>
+                    <div className="flex items-start justify-between mb-3">
+                      <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <Icon className="h-6 w-6 text-primary" />
+                      </div>
+                      {isRecommended && (
+                        <Badge className="bg-primary text-primary-foreground">
+                          Recommended
+                        </Badge>
+                      )}
+                    </div>
+                    <CardTitle className="text-lg">{agent.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2">
+                      {agent.bullets.map((bullet, idx) => (
+                        <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                          <Check className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
       </main>
     </div>
   );
