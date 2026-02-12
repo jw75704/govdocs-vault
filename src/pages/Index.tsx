@@ -75,8 +75,8 @@ const Index = () => {
               </CardHeader>
             </Card>
 
-            <Link to="/best-practices">
-              <Card className="hover:shadow-lg transition-all duration-300 cursor-pointer">
+            <Link to="/best-practices" className="h-full">
+              <Card className="hover:shadow-lg transition-all duration-300 cursor-pointer h-full">
                 <CardHeader>
                   <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                     <FileUp className="h-6 w-6 text-primary" />
