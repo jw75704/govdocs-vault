@@ -26,7 +26,7 @@ const AssessmentResults = () => {
   const { toast } = useToast();
   const [analysis, setAnalysis] = useState<string>("");
   const [loading, setLoading] = useState(true);
-  const { formData } = location.state as { formData: FormData };
+  const { formData } = (location.state ?? {}) as { formData?: FormData };
 
   useEffect(() => {
     if (!formData) {
